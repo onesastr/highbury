@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import type { Match } from '../lib/types'
+import type { ClockAnchor, Match } from '../lib/types'
 import { countdown, fmtLong } from '../lib/format'
 import { competitionName } from '../lib/espn'
+import { LiveClock } from './LiveClock'
 import { Crest, LiveBadge } from './ui'
 
 function Team({ side }: { side: Match['home'] }) {
@@ -14,7 +15,7 @@ function Team({ side }: { side: Match['home'] }) {
 }
 
 /** The big centrepiece: crests, score (or kickoff time), status, venue. */
-export function Scoreboard({ match, eyebrow }: { match: Match; eyebrow?: string }) {
+export function Scoreboard({ match, eyebrow, clock }: { match: Match; eyebrow?: string; clock?: ClockAnchor | null }) {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     if (match.state !== 'pre') return
@@ -27,7 +28,7 @@ export function Scoreboard({ match, eyebrow }: { match: Match; eyebrow?: string 
     <section className={`rounded-2xl border bg-card p-5 sm:p-7 ${live ? 'border-gun/60' : 'border-line'}`}>
       <div className="mb-5 flex items-center justify-between text-xs text-dim sm:text-sm">
         <span>{eyebrow ?? competitionName(match.league)}</span>
-        {live ? <LiveBadge text={match.statusText} /> : <span>{match.state === 'post' ? match.statusText : ''}</span>}
+        {live ? <LiveBadge /> : <span>{match.state === 'post' ? match.statusText : ''}</span>}
       </div>
       <div className="flex items-center gap-2 sm:gap-6">
         <Team side={match.home} />
@@ -43,6 +44,13 @@ export function Scoreboard({ match, eyebrow }: { match: Match; eyebrow?: string 
               <span className="px-2 text-dim">-</span>
               {match.away.score ?? 0}
             </span>
+          )}
+          {live && (
+            <LiveClock
+              clock={clock}
+              fallback={match.statusText}
+              className="font-display text-lg font-bold text-gold sm:text-xl"
+            />
           )}
         </div>
         <Team side={match.away} />

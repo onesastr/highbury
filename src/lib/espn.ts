@@ -1,7 +1,7 @@
 // The ONLY file that knows ESPN's JSON shape. If ESPN changes (it's an unofficial API),
 // or we swap providers, the damage stays in here.
 import type {
-  Competition, Lineup, Match, MatchDetail, MatchState, Play, Side, StatRow, Table, TableRow,
+  ClockAnchor, Competition, Lineup, Match, MatchDetail, MatchState, Play, Side, StatRow, Table, TableRow,
 } from './types'
 
 export const ARSENAL_ID = '359'
@@ -170,12 +170,60 @@ function toLineups(summary: Json): Lineup[] {
   }))
 }
 
+// Match-clock seconds at the start and end of each period (45' x2, then 15' x2 extra time).
+const PERIOD_START = [0, 2700, 5400, 6300]
+const PERIOD_END = [2700, 5400, 6300, 7200]
+const PAUSED = /HALFTIME|END_|SHOOTOUT|BREAK|POSTPONED|SUSPENDED|DELAY/i
+
+/** "65'" -> 65, "45'+2'" -> 47, anything unparseable -> null */
+function displayedMinute(display: unknown): number | null {
+  const m = /^(\d+)'(?:\+(\d+)'?)?/.exec(String(display ?? ''))
+  return m ? Number(m[1]) + Number(m[2] ?? 0) : null
+}
+
+/**
+ * Build a ticking-clock anchor for an in-play match, or null if we shouldn't tick.
+ *
+ * Each commentary play carries its match-clock seconds AND the wall-clock time it was logged,
+ * so (wallclock - clock) is when the period started. Plays are sometimes logged late but never
+ * early, so the EARLIEST estimate is the accurate one (probed: estimates agree within ~1s).
+ */
+export function buildClock(summary: Json, now = Date.now()): ClockAnchor | null {
+  const status = summary.header?.competitions?.[0]?.status
+  if (status?.type?.state !== 'in' || PAUSED.test(status.type.name ?? '')) return null
+
+  const period = Number(status.period)
+  if (!(period >= 1 && period <= 4)) return null
+  const base = PERIOD_START[period - 1]
+
+  const starts: number[] = []
+  for (const c of summary.commentary ?? []) {
+    const p = c.play
+    const wall = Date.parse(p?.wallclock ?? '')
+    const clockSec = Number(p?.clock?.value)
+    if (p?.period?.number === period && !Number.isNaN(wall) && clockSec > base) {
+      starts.push(wall - (clockSec - base) * 1000)
+    }
+  }
+  if (starts.length === 0) return null
+  const startedAtMs = Math.min(...starts)
+
+  // Sanity check against ESPN's own minute label. That label is batched and lags the real clock by
+  // up to ~1 min (probed live), so allow 2; beyond that (bad timestamp, dead feed) a static label
+  // beats a confidently wrong clock.
+  const shown = displayedMinute(status.displayClock)
+  const ours = Math.ceil((base + (now - startedAtMs) / 1000) / 60)
+  if (shown !== null && Math.abs(ours - shown) > 2) return null
+
+  return { startedAtMs, offsetSec: base, periodEndSec: PERIOD_END[period - 1] }
+}
+
 export async function fetchMatchDetail(league: string, id: string, signal?: AbortSignal): Promise<MatchDetail> {
   const s = await getJson(`${SITE}/${league}/summary?event=${id}`, signal)
   const header = s.header
   if (!header?.competitions?.[0]) throw new Error('Match not found')
   const match = toMatch({ id, competitions: header.competitions, venue: s.gameInfo?.venue }, league)
-  return { match, plays: toPlays(s), stats: toStats(s), lineups: toLineups(s) }
+  return { match, clock: buildClock(s), plays: toPlays(s), stats: toStats(s), lineups: toLineups(s) }
 }
 
 export async function fetchTables(slug: string, signal?: AbortSignal): Promise<Table[]> {

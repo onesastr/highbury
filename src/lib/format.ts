@@ -17,3 +17,15 @@ export function countdown(iso: string, now = Date.now()): string {
   if (h > 0) return `${h}h ${m}m`
   return `${m}m`
 }
+
+const pad2 = (n: number) => String(n).padStart(2, '0')
+const mmss = (sec: number) => `${pad2(Math.floor(sec / 60))}:${pad2(Math.floor(sec % 60))}`
+
+/** Match clock like a stadium board: "64:37", then "45:00" + "+2:13" once past the period's end. */
+export function formatMatchClock(elapsedSec: number, periodEndSec: number): { main: string; added: string | null } {
+  const e = Math.max(0, elapsedSec)
+  if (e <= periodEndSec) return { main: mmss(e), added: null }
+  const extra = e - periodEndSec
+  // Added time reads "+2:13", not "+02:13", like the stadium board.
+  return { main: mmss(periodEndSec), added: `${Math.floor(extra / 60)}:${pad2(Math.floor(extra % 60))}` }
+}

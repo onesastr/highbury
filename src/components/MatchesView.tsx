@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { COMPETITIONS, fetchArsenalMatches } from '../lib/espn'
+import { COMPETITIONS, fetchArsenalMatches, fetchMatchDetail } from '../lib/espn'
 import { usePolled } from '../lib/usePolled'
 import type { Match } from '../lib/types'
 import { matchHref } from '../lib/route'
@@ -9,6 +9,16 @@ import { ErrorNote, Skeleton, Tabs } from './ui'
 
 const LIVE_POLL_MS = 30_000
 const IDLE_POLL_MS = 5 * 60_000
+
+/** Live hero: the schedule feed has no clock data, so pull the match detail to drive the ticking clock. */
+function LiveHero({ match }: { match: Match }) {
+  const { data } = usePolled(
+    `hero:${match.id}`,
+    (signal) => fetchMatchDetail(match.league, match.id, signal),
+    () => 15_000,
+  )
+  return <Scoreboard match={data?.match ?? match} eyebrow="Happening now" clock={data?.clock} />
+}
 
 export function MatchesView() {
   const { data, error, loading, refresh } = usePolled('matches', fetchArsenalMatches, (d) =>
@@ -48,7 +58,7 @@ export function MatchesView() {
 
       {hero && (
         <a href={matchHref(hero.league, hero.id)} className="block">
-          <Scoreboard match={hero} eyebrow={hero.state === 'in' ? 'Happening now' : 'Next up'} />
+          {hero.state === 'in' ? <LiveHero match={hero} /> : <Scoreboard match={hero} eyebrow="Next up" />}
         </a>
       )}
 

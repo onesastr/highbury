@@ -53,8 +53,19 @@ export interface Lineup {
   players: LineupPlayer[]
 }
 
+/**
+ * ESPN only reports whole minutes, so the seconds are run locally from this anchor:
+ * elapsed = offsetSec + (now - startedAtMs) / 1000.
+ */
+export interface ClockAnchor {
+  startedAtMs: number // wall-clock moment the current period's clock started
+  offsetSec: number // match-clock seconds at that moment (0, 2700, 5400, 6300)
+  periodEndSec: number // regulation end of this period; beyond it we're in stoppage
+}
+
 export interface MatchDetail {
   match: Match
+  clock: ClockAnchor | null // null when the clock isn't running (HT, FT, pre-match) or can't be trusted
   plays: Play[] // newest first
   stats: StatRow[]
   lineups: Lineup[]

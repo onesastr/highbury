@@ -29,7 +29,7 @@ export function MatchView({ league, id }: { league: string; id: string }) {
       ) : (
         data && (
           <>
-            <Scoreboard match={data.match} />
+            <Scoreboard match={data.match} clock={data.clock} />
             <div className="flex items-center justify-between">
               <Tabs
                 value={tab}
