@@ -1,0 +1,90 @@
+export type MatchState = 'pre' | 'in' | 'post'
+
+export interface Side {
+  id: string
+  name: string
+  short: string
+  abbr: string
+  logo: string
+  score: number | null
+}
+
+export interface Match {
+  id: string
+  league: string // ESPN league slug, needed again to load the match detail
+  date: string // ISO
+  state: MatchState
+  statusText: string // "65'", "FT", "HT", ""
+  home: Side
+  away: Side
+  venue?: string
+}
+
+export interface Play {
+  key: string
+  minute: string // "29'", "90'+3'", "" for non-timed lines
+  text: string
+  kind: string // ESPN play type slug: goal, yellow-card, substitution, ...
+  team?: string
+  isGoal: boolean
+  isKey: boolean // goals, cards, subs, kickoff/whistles - shown in "Key moments"
+}
+
+export interface StatRow {
+  label: string
+  home: number
+  away: number
+  suffix?: string
+}
+
+export interface LineupPlayer {
+  jersey: string
+  name: string
+  position: string
+  starter: boolean
+  subbedOut: boolean
+  subbedIn: boolean
+}
+
+export interface Lineup {
+  side: 'home' | 'away'
+  team: string
+  formation: string
+  players: LineupPlayer[]
+}
+
+export interface MatchDetail {
+  match: Match
+  plays: Play[] // newest first
+  stats: StatRow[]
+  lineups: Lineup[]
+}
+
+export interface TableRow {
+  rank: number
+  teamId: string
+  team: string
+  abbr: string
+  logo: string
+  played: number
+  won: number
+  drawn: number
+  lost: number
+  gf: number
+  ga: number
+  gd: number
+  points: number
+  zoneColor?: string
+  zoneNote?: string
+}
+
+export interface Table {
+  name: string
+  rows: TableRow[]
+}
+
+export interface Competition {
+  slug: string
+  short: string
+  name: string
+}

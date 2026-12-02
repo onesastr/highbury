@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0a0c11;
+  --color-card: #12151d;
+  --color-card-hi: #1a1e29;
+  --color-line: #232836;
+  --color-ink: #eef0f5;
+  --color-dim: #8b92a5;
+  --color-gun: #ef0107; /* Arsenal red */
+  --color-gold: #c9a866;
+  --font-sans: ui-sans-serif, -apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --font-display: 'SF Pro Display', ui-sans-serif, -apple-system, system-ui, sans-serif;
+}
+
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 500px at 50% -200px, #2a0b10 0%, var(--color-bg) 60%) no-repeat, var(--color-bg);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+@keyframes live-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+.live-dot { animation: live-pulse 1.4s ease-in-out infinite; }
+
+@keyframes slide-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.slide-in { animation: slide-in .35s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .slide-in { animation: none; }
+}
