@@ -29,8 +29,9 @@ The browser never calls ESPN directly. It calls same-origin `/espn/*`, which Vit
 - ESPN's CDN returns 403 to headless/automated browser user agents; the proxy sends its own.
 - It keeps CORS policy out of the picture and gives us one place to add caching.
 
-The proxy exists only in `vite dev` and `vite preview`. If this ever gets deployed as static
-files, it needs an equivalent (a small server, or a Cloudflare/Vercel rewrite).
+The proxy exists in `vite dev` and `vite preview`. On Vercel, `vercel.json` provides the same
+`/espn/*` rewrite, so a static deploy works with no server code. Untested risk: ESPN's CDN may
+block Vercel's datacenter IPs; if so, swap the rewrite for a small serverless function.
 
 ## Layout
 
