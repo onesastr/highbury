@@ -1,7 +1,7 @@
 // The ONLY file that knows ESPN's JSON shape. If ESPN changes (it's an unofficial API),
 // or we swap providers, the damage stays in here.
 import type {
-  ClockAnchor, Competition, Lineup, Match, MatchDetail, MatchState, Play, Side, StatRow, Table, TableRow,
+  ClockAnchor, Competition, FormGame, FormResult, H2HGame, Lineup, Match, MatchDetail, MatchState, Play, PreviewData, Side, StatRow, Table, TableRow,
 } from './types'
 
 export const ARSENAL_ID = '359'
@@ -71,6 +71,7 @@ function toMatch(event: Json, league: string, statusOverride?: Json): Match {
     home: toSide(home),
     away: toSide(away),
     venue: comp.venue?.fullName ?? event.venue?.fullName,
+    timeValid: comp.timeValid === false || event.timeValid === false ? false : undefined,
   }
 }
 
@@ -170,6 +171,67 @@ function toLineups(summary: Json): Lineup[] {
   }))
 }
 
+const asResult = (v: unknown): FormResult | null => (v === 'W' || v === 'D' || v === 'L' ? v : null)
+const score = (v: Json): number | null => num(v)
+
+/**
+ * ESPN's `lastFiveGames` is the form going INTO this match (a finished match's list excludes itself),
+ * oldest first. Rows are keyed by team id, so we pick by id and never rely on array order.
+ */
+export function toForm(summary: Json, teamId: string): FormGame[] {
+  const block: Json = (summary.lastFiveGames ?? []).find((t: Json) => String(t.team?.id) === teamId)
+  const games: FormGame[] = []
+  for (const g of block?.events ?? []) {
+    const result = asResult(g.gameResult)
+    if (!result) continue // skip rather than invent a result for a malformed row
+    const away = g.atVs === '@'
+    const home = score(g.homeTeamScore)
+    const opp = score(g.awayTeamScore)
+    if (home === null || opp === null) continue
+    games.push({
+      id: String(g.id),
+      date: g.gameDate,
+      result,
+      opponent: g.opponent?.abbreviation ?? '',
+      opponentName: g.opponent?.displayName ?? '',
+      away,
+      goalsFor: away ? opp : home,
+      goalsAgainst: away ? home : opp,
+    })
+  }
+  return games
+}
+
+/**
+ * Past meetings between the two sides. We derive Arsenal's result from the per-team `winner` flag
+ * rather than ESPN's summary strings ("ARS leads series 3-0-2" is ambiguous about W-D-L order).
+ * `winner` also covers cup ties decided on penalties, where the scores alone would read as a draw.
+ */
+export function toMeetings(summary: Json): H2HGame[] {
+  const series: Json = (summary.seasonseries ?? []).find((s: Json) => s.type === 'head-to-head')
+  const games: H2HGame[] = []
+  for (const ev of series?.events ?? []) {
+    const home = ev.competitors?.find((c: Json) => c.homeAway === 'home')
+    const away = ev.competitors?.find((c: Json) => c.homeAway === 'away')
+    if (!home || !away) continue
+    const finished = ev.statusType?.state === 'post'
+    const mine = [home, away].find((c) => String(c.team?.id) === ARSENAL_ID)
+    games.push({
+      id: String(ev.id),
+      date: ev.date,
+      competition: ev.competitionName ?? '',
+      home: { abbr: home.team?.abbreviation ?? '', score: score(home.score) },
+      away: { abbr: away.team?.abbreviation ?? '', score: score(away.score) },
+      arsenalResult: !finished || !mine ? null : mine.winner ? 'W' : [home, away].some((c) => c.winner) ? 'L' : 'D',
+    })
+  }
+  return games.sort((a, b) => b.date.localeCompare(a.date))
+}
+
+export function toPreview(summary: Json, homeId: string, awayId: string): PreviewData {
+  return { homeForm: toForm(summary, homeId), awayForm: toForm(summary, awayId), meetings: toMeetings(summary) }
+}
+
 // Match-clock seconds at the start and end of each period (45' x2, then 15' x2 extra time).
 const PERIOD_START = [0, 2700, 5400, 6300]
 const PERIOD_END = [2700, 5400, 6300, 7200]
@@ -223,7 +285,10 @@ export async function fetchMatchDetail(league: string, id: string, signal?: Abor
   const header = s.header
   if (!header?.competitions?.[0]) throw new Error('Match not found')
   const match = toMatch({ id, competitions: header.competitions, venue: s.gameInfo?.venue }, league)
-  return { match, clock: buildClock(s), plays: toPlays(s), stats: toStats(s), lineups: toLineups(s) }
+  return {
+    match, clock: buildClock(s), plays: toPlays(s), stats: toStats(s), lineups: toLineups(s),
+    preview: toPreview(s, match.home.id, match.away.id),
+  }
 }
 
 export async function fetchTables(slug: string, signal?: AbortSignal): Promise<Table[]> {

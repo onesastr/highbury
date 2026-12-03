@@ -3,6 +3,7 @@ import { COMPETITIONS, fetchArsenalMatches, fetchMatchDetail } from '../lib/espn
 import { usePolled } from '../lib/usePolled'
 import type { Match } from '../lib/types'
 import { matchHref } from '../lib/route'
+import { CalendarButton } from './CalendarButton'
 import { MatchCard } from './MatchCard'
 import { Scoreboard } from './Scoreboard'
 import { ErrorNote, Skeleton, Tabs } from './ui'
@@ -98,6 +99,11 @@ export function MatchesView() {
         </p>
       ) : (
         <div className="space-y-2">
+          {tab === 'fixtures' && (
+            <div className="flex justify-end pb-1">
+              <CalendarButton matches={shown} />
+            </div>
+          )}
           {shown.map((m) => <MatchCard key={m.id} match={m} />)}
         </div>
       )}

@@ -2,20 +2,25 @@ import { useState } from 'react'
 import { ARSENAL_ID, fetchMatchDetail } from '../lib/espn'
 import { usePolled } from '../lib/usePolled'
 import { Lineups, MatchStats } from './MatchStats'
+import { CalendarButton } from './CalendarButton'
+import { MatchPreview } from './MatchPreview'
 import { PlayByPlay } from './PlayByPlay'
 import { Scoreboard } from './Scoreboard'
 import { ErrorNote, Skeleton, Tabs } from './ui'
 
-type Tab = 'plays' | 'stats' | 'lineups'
+type Tab = 'preview' | 'plays' | 'stats' | 'lineups'
 
 export function MatchView({ league, id }: { league: string; id: string }) {
-  const [tab, setTab] = useState<Tab>('plays')
+  // null = the user hasn't chosen: show the preview before kickoff, the live feed otherwise.
+  const [picked, setPicked] = useState<Tab | null>(null)
   const { data, error, loading, refresh, updatedAt } = usePolled(
     `match:${league}:${id}`,
     (signal) => fetchMatchDetail(league, id, signal),
     // Fast while in play, slow while waiting for kickoff, nothing once it's over.
     (d) => (d?.match.state === 'in' ? 15_000 : d?.match.state === 'post' ? null : 60_000),
   )
+
+  const tab: Tab = picked ?? (data?.match.state === 'pre' ? 'preview' : 'plays')
 
   return (
     <div className="space-y-5">
@@ -30,11 +35,17 @@ export function MatchView({ league, id }: { league: string; id: string }) {
         data && (
           <>
             <Scoreboard match={data.match} clock={data.clock} />
+            {data.match.state === 'pre' && (
+              <div className="flex justify-center">
+                <CalendarButton matches={[data.match]} />
+              </div>
+            )}
             <div className="flex items-center justify-between">
               <Tabs
                 value={tab}
-                onChange={setTab}
+                onChange={setPicked}
                 items={[
+                  { id: 'preview', label: 'Preview' },
                   { id: 'plays', label: 'Play-by-play' },
                   { id: 'stats', label: 'Stats' },
                   { id: 'lineups', label: 'Lineups' },
@@ -46,6 +57,7 @@ export function MatchView({ league, id }: { league: string; id: string }) {
                 </span>
               )}
             </div>
+            {tab === 'preview' && <MatchPreview preview={data.preview} match={data.match} />}
             {tab === 'plays' && <PlayByPlay plays={data.plays} live={data.match.state === 'in'} />}
             {tab === 'stats' && <MatchStats stats={data.stats} home={data.match.home.short} away={data.match.away.short} arsenalIsHome={data.match.home.id === ARSENAL_ID} />}
             {tab === 'lineups' && <Lineups lineups={data.lineups} />}

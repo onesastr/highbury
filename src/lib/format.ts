@@ -29,3 +29,8 @@ export function formatMatchClock(elapsedSec: number, periodEndSec: number): { ma
   // Added time reads "+2:13", not "+02:13", like the stadium board.
   return { main: mmss(periodEndSec), added: `${Math.floor(extra / 60)}:${pad2(Math.floor(extra % 60))}` }
 }
+
+const monthYearFmt = new Intl.DateTimeFormat(undefined, { month: 'short', year: 'numeric' })
+const dayMonthFmt = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' })
+export const fmtMonthYear = (iso: string) => monthYearFmt.format(new Date(iso))
+export const fmtDayMonth = (iso: string) => dayMonthFmt.format(new Date(iso))

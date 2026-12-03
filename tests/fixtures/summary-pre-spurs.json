@@ -1,0 +1,474 @@
+{
+ "lastFiveGames": [
+  {
+   "displayOrder": 1,
+   "team": {
+    "id": "367",
+    "displayName": "Tottenham Hotspur",
+    "abbreviation": "TOT"
+   },
+   "events": [
+    {
+     "id": "401878767",
+     "atVs": "@",
+     "gameDate": "2026-10-24T16:30Z",
+     "score": "2-0",
+     "homeTeamId": "363",
+     "awayTeamId": "367",
+     "homeTeamScore": "0",
+     "awayTeamScore": "2",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "W",
+     "competitionName": "2026-27 English Premier League",
+     "leagueName": "English Premier League",
+     "leagueAbbreviation": "Premier League",
+     "opponent": {
+      "id": "363",
+      "displayName": "Chelsea",
+      "abbreviation": "CHE"
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png"
+    },
+    {
+     "id": "401878761",
+     "atVs": "vs",
+     "gameDate": "2026-10-31T17:30Z",
+     "score": "2-0",
+     "homeTeamId": "367",
+     "awayTeamId": "384",
+     "homeTeamScore": "2",
+     "awayTeamScore": "0",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "W",
+     "competitionName": "2026-27 English Premier League",
+     "leagueName": "English Premier League",
+     "leagueAbbreviation": "Premier League",
+     "opponent": {
+      "id": "384",
+      "displayName": "Crystal Palace",
+      "abbreviation": "CRY"
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png"
+    },
+    {
+     "id": "401878758",
+     "atVs": "@",
+     "gameDate": "2026-11-07T12:30Z",
+     "score": "1-0",
+     "homeTeamId": "357",
+     "awayTeamId": "367",
+     "homeTeamScore": "1",
+     "awayTeamScore": "0",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "L",
+     "competitionName": "2026-27 English Premier League",
+     "leagueName": "English Premier League",
+     "leagueAbbreviation": "Premier League",
+     "opponent": {
+      "id": "357",
+      "displayName": "Leeds United",
+      "abbreviation": "LEE"
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    {
+     "id": "401878754",
+     "atVs": "vs",
+     "gameDate": "2026-11-21T15:00Z",
+     "score": "2-0",
+     "homeTeamId": "367",
+     "awayTeamId": "373",
+     "homeTeamScore": "2",
+     "awayTeamScore": "0",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "W",
+     "competitionName": "2026-27 English Premier League",
+     "opponent": {
+      "id": "373",
+      "displayName": "Ipswich Town",
+      "abbreviation": "IPS"
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+     "leagueName": "English Premier League",
+     "leagueAbbreviation": "Premier League"
+    },
+    {
+     "id": "401879224",
+     "atVs": "@",
+     "gameDate": "2026-11-29T14:05Z",
+     "score": "2-0",
+     "homeTeamId": "366",
+     "awayTeamId": "367",
+     "homeTeamScore": "0",
+     "awayTeamScore": "2",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "W",
+     "competitionName": "2026-27 English Premier League",
+     "leagueName": "English Premier League",
+     "leagueAbbreviation": "Premier League",
+     "opponent": {
+      "id": "366",
+      "displayName": "Sunderland",
+      "abbreviation": "SUN"
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    }
+   ]
+  },
+  {
+   "displayOrder": 2,
+   "team": {
+    "id": "359",
+    "displayName": "Arsenal",
+    "abbreviation": "ARS"
+   },
+   "events": [
+    {
+     "id": "401878760",
+     "atVs": "vs",
+     "gameDate": "2026-11-07T15:00Z",
+     "score": "1-0",
+     "homeTeamId": "359",
+     "awayTeamId": "306",
+     "homeTeamScore": "1",
+     "awayTeamScore": "0",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "W",
+     "competitionName": "2026-27 English Premier League",
+     "leagueName": "English Premier League",
+     "leagueAbbreviation": "Premier League",
+     "opponent": {
+      "id": "306",
+      "displayName": "Hull City",
+      "abbreviation": "HUL"
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png"
+    },
+    {
+     "id": "401879232",
+     "atVs": "@",
+     "gameDate": "2026-11-21T17:30Z",
+     "score": "2-2",
+     "homeTeamId": "361",
+     "awayTeamId": "359",
+     "homeTeamScore": "2",
+     "awayTeamScore": "2",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "D",
+     "competitionName": "2026-27 English Premier League",
+     "leagueName": "English Premier League",
+     "leagueAbbreviation": "Premier League",
+     "opponent": {
+      "id": "361",
+      "displayName": "Newcastle United",
+      "abbreviation": "NEW"
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png"
+    },
+    {
+     "id": "401915295",
+     "atVs": "vs",
+     "gameDate": "2026-11-24T20:00Z",
+     "score": "1-1",
+     "homeTeamId": "359",
+     "awayTeamId": "124",
+     "homeTeamScore": "1",
+     "awayTeamScore": "1",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "D",
+     "competitionName": "2026-27 UEFA Champions League",
+     "roundName": "League Phase",
+     "opponent": {
+      "id": "124",
+      "displayName": "Borussia Dortmund",
+      "abbreviation": "DOR"
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+     "leagueName": "UEFA Champions League",
+     "leagueAbbreviation": "UEFA Champions League"
+    },
+    {
+     "id": "401878753",
+     "atVs": "vs",
+     "gameDate": "2026-11-29T16:30Z",
+     "score": "2-2",
+     "homeTeamId": "359",
+     "awayTeamId": "382",
+     "homeTeamScore": "2",
+     "awayTeamScore": "2",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "D",
+     "competitionName": "2026-27 English Premier League",
+     "leagueName": "English Premier League",
+     "leagueAbbreviation": "Premier League",
+     "opponent": {
+      "id": "382",
+      "displayName": "Manchester City",
+      "abbreviation": "MNC"
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+    },
+    {
+     "id": "401878750",
+     "atVs": "@",
+     "gameDate": "2026-12-02T20:15Z",
+     "score": "1-1",
+     "homeTeamId": "337",
+     "awayTeamId": "359",
+     "homeTeamScore": "1",
+     "awayTeamScore": "1",
+     "homeAggregateScore": "0",
+     "awayAggregateScore": "0",
+     "homeShootoutScore": "0",
+     "awayShootoutScore": "0",
+     "gameResult": "D",
+     "competitionName": "2026-27 English Premier League",
+     "leagueName": "English Premier League",
+     "leagueAbbreviation": "Premier League",
+     "opponent": {
+      "id": "337",
+      "displayName": "Brentford",
+      "abbreviation": "BRE"
+     },
+     "opponentLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    }
+   ]
+  }
+ ],
+ "seasonseries": [
+  {
+   "type": "head-to-head",
+   "title": "Tottenham Hotspur vs. Arsenal",
+   "summary": "ARS leads series 4-1",
+   "completed": false,
+   "totalCompetitions": 5,
+   "seriesLabel": "Head-to-Head",
+   "seriesScore": "1-4",
+   "shortSummary": "Last 5 Matchups",
+   "events": [
+    {
+     "id": "740865",
+     "date": "2026-02-22T16:30:00Z",
+     "timeValid": true,
+     "status": "post",
+     "statusType": {
+      "id": "28",
+      "name": "STATUS_FULL_TIME",
+      "state": "post",
+      "completed": true,
+      "description": "Full Time",
+      "detail": "FT",
+      "shortDetail": "FT"
+     },
+     "neutralSite": false,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "winner": false,
+       "team": {
+        "id": "367",
+        "displayName": "Tottenham Hotspur",
+        "abbreviation": "TOT"
+       },
+       "score": "1"
+      },
+      {
+       "homeAway": "away",
+       "winner": true,
+       "team": {
+        "id": "359",
+        "displayName": "Arsenal",
+        "abbreviation": "ARS"
+       },
+       "score": "4"
+      }
+     ],
+     "competitionName": "2025-26 English Premier League"
+    },
+    {
+     "id": "740714",
+     "date": "2025-11-23T16:30:00Z",
+     "timeValid": true,
+     "status": "post",
+     "statusType": {
+      "id": "28",
+      "name": "STATUS_FULL_TIME",
+      "state": "post",
+      "completed": true,
+      "description": "Full Time",
+      "detail": "FT",
+      "shortDetail": "FT"
+     },
+     "neutralSite": false,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "winner": true,
+       "team": {
+        "id": "359",
+        "displayName": "Arsenal",
+        "abbreviation": "ARS"
+       },
+       "score": "4"
+      },
+      {
+       "homeAway": "away",
+       "winner": false,
+       "team": {
+        "id": "367",
+        "displayName": "Tottenham Hotspur",
+        "abbreviation": "TOT"
+       },
+       "score": "1"
+      }
+     ],
+     "competitionName": "2025-26 English Premier League"
+    },
+    {
+     "id": "735610",
+     "date": "2025-07-31T11:30:00Z",
+     "timeValid": true,
+     "status": "post",
+     "statusType": {
+      "id": "28",
+      "name": "STATUS_FULL_TIME",
+      "state": "post",
+      "completed": true,
+      "description": "Full Time",
+      "detail": "FT",
+      "shortDetail": "FT"
+     },
+     "neutralSite": false,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "winner": false,
+       "team": {
+        "id": "359",
+        "displayName": "Arsenal",
+        "abbreviation": "ARS"
+       },
+       "score": "0"
+      },
+      {
+       "homeAway": "away",
+       "winner": true,
+       "team": {
+        "id": "367",
+        "displayName": "Tottenham Hotspur",
+        "abbreviation": "TOT"
+       },
+       "score": "1"
+      }
+     ],
+     "competitionName": "2025 Club Friendly"
+    },
+    {
+     "id": "704485",
+     "date": "2025-01-15T20:00:00Z",
+     "timeValid": true,
+     "status": "post",
+     "statusType": {
+      "id": "28",
+      "name": "STATUS_FULL_TIME",
+      "state": "post",
+      "completed": true,
+      "description": "Full Time",
+      "detail": "FT",
+      "shortDetail": "FT"
+     },
+     "neutralSite": false,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "winner": true,
+       "team": {
+        "id": "359",
+        "displayName": "Arsenal",
+        "abbreviation": "ARS"
+       },
+       "score": "2"
+      },
+      {
+       "homeAway": "away",
+       "winner": false,
+       "team": {
+        "id": "367",
+        "displayName": "Tottenham Hotspur",
+        "abbreviation": "TOT"
+       },
+       "score": "1"
+      }
+     ],
+     "competitionName": "2024-25 English Premier League"
+    },
+    {
+     "id": "704317",
+     "date": "2024-09-15T13:00:00Z",
+     "timeValid": true,
+     "status": "post",
+     "statusType": {
+      "id": "28",
+      "name": "STATUS_FULL_TIME",
+      "state": "post",
+      "completed": true,
+      "description": "Full Time",
+      "detail": "FT",
+      "shortDetail": "FT"
+     },
+     "neutralSite": false,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "winner": false,
+       "team": {
+        "id": "367",
+        "displayName": "Tottenham Hotspur",
+        "abbreviation": "TOT"
+       },
+       "score": "0"
+      },
+      {
+       "homeAway": "away",
+       "winner": true,
+       "team": {
+        "id": "359",
+        "displayName": "Arsenal",
+        "abbreviation": "ARS"
+       },
+       "score": "1"
+      }
+     ],
+     "competitionName": "2024-25 English Premier League"
+    }
+   ]
+  }
+ ]
+}
