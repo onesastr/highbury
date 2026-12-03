@@ -1,6 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/espn/:path*", "destination": "https://site.api.espn.com/apis/:path*" }
+    { "source": "/espn/:path*", "destination": "https://site.api.espn.com/apis/:path*" },
+    { "source": "/feeds/bbc", "destination": "https://feeds.bbci.co.uk/sport/football/teams/arsenal/rss.xml" },
+    { "source": "/feeds/football-london", "destination": "https://www.football.london/arsenal-fc/?service=rss" },
+    { "source": "/feeds/arseblog", "destination": "https://arseblog.com/feed/" },
+    { "source": "/feeds/justarsenal", "destination": "https://www.justarsenal.com/feed" },
+    { "source": "/feeds/arsenalinsider", "destination": "https://www.arsenalinsider.com/feed/" }
   ]
 }

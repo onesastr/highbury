@@ -1,5 +1,6 @@
 import { MatchView } from './components/MatchView'
 import { MatchesView } from './components/MatchesView'
+import { NewsView } from './components/NewsView'
 import { TablesView } from './components/TablesView'
 import { useRoute } from './lib/route'
 
@@ -29,11 +30,13 @@ export default function App() {
         <nav className="flex gap-1">
           <NavLink href="#/" active={route.page === 'matches' || route.page === 'match'}>Matches</NavLink>
           <NavLink href="#/tables" active={route.page === 'tables'}>Tables</NavLink>
+          <NavLink href="#/news" active={route.page === 'news'}>News</NavLink>
         </nav>
       </header>
       <main>
         {route.page === 'matches' && <MatchesView />}
         {route.page === 'tables' && <TablesView />}
+        {route.page === 'news' && <NewsView />}
         {route.page === 'match' && <MatchView key={route.id} league={route.league} id={route.id} />}
       </main>
     </div>
