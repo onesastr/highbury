@@ -187,3 +187,47 @@ export async function fetchNews(signal?: AbortSignal): Promise<NewsResult> {
 
   return { items, failed }
 }
+
+// ---------- offline cache ----------
+
+export interface CachedNews extends NewsResult {
+  at: number // epoch ms the copy was saved
+}
+
+const GROUPS = new Set<string>(['press', 'fans'])
+const TOPICS = new Set<string>(['transfers', 'general'])
+const KINDS = new Set<string>(['article', 'video', 'podcast'])
+
+function revive(raw: Json): NewsItem | null {
+  if (!raw || typeof raw !== 'object') return null
+  const url = safeUrl(raw.url)
+  if (
+    !url || typeof raw.id !== 'string' || typeof raw.title !== 'string' || typeof raw.source !== 'string' ||
+    typeof raw.published !== 'number' || !GROUPS.has(raw.group) || !TOPICS.has(raw.topic) || !KINDS.has(raw.kind)
+  ) return null
+  return {
+    id: raw.id, title: raw.title, summary: typeof raw.summary === 'string' ? raw.summary : '', url,
+    image: safeUrl(raw.image), source: raw.source, group: raw.group, published: raw.published,
+    topic: raw.topic, kind: raw.kind,
+  }
+}
+
+export const serializeNews = (result: NewsResult, at: number) => JSON.stringify({ ...result, at })
+
+/**
+ * Storage is untrusted input (old app versions, hand edits, corruption): validate every field,
+ * drop bad items individually, and return null rather than ever throwing during render.
+ */
+export function parseCachedNews(raw: string | null): CachedNews | null {
+  if (!raw) return null
+  try {
+    const json: Json = JSON.parse(raw)
+    if (!json || !Array.isArray(json.items) || typeof json.at !== 'number') return null
+    const items = json.items.map(revive).filter((n: NewsItem | null): n is NewsItem => n !== null)
+    if (items.length === 0) return null
+    const failed = Array.isArray(json.failed) ? json.failed.filter((f: unknown) => typeof f === 'string') : []
+    return { items, failed, at: json.at }
+  } catch {
+    return null
+  }
+}
