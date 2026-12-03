@@ -18,6 +18,7 @@ export interface Match {
   home: Side
   away: Side
   venue?: string
+  timeValid?: boolean // false = ESPN has a placeholder kickoff time (TBC); undefined means confirmed
 }
 
 export interface Play {
@@ -63,12 +64,42 @@ export interface ClockAnchor {
   periodEndSec: number // regulation end of this period; beyond it we're in stoppage
 }
 
+export type FormResult = 'W' | 'D' | 'L'
+
+/** One of a team's recent games, from that team's point of view. */
+export interface FormGame {
+  id: string
+  date: string // ISO
+  result: FormResult
+  opponent: string // short code, e.g. "BRE"
+  opponentName: string
+  away: boolean
+  goalsFor: number
+  goalsAgainst: number
+}
+
+export interface H2HGame {
+  id: string
+  date: string // ISO
+  competition: string
+  home: { abbr: string; score: number | null }
+  away: { abbr: string; score: number | null }
+  arsenalResult: FormResult | null // null when Arsenal weren't in it or the game isn't finished
+}
+
+export interface PreviewData {
+  homeForm: FormGame[] // oldest first, so the latest result sits on the right
+  awayForm: FormGame[]
+  meetings: H2HGame[] // newest first
+}
+
 export interface MatchDetail {
   match: Match
   clock: ClockAnchor | null // null when the clock isn't running (HT, FT, pre-match) or can't be trusted
   plays: Play[] // newest first
   stats: StatRow[]
   lineups: Lineup[]
+  preview: PreviewData
 }
 
 export interface TableRow {
