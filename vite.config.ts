@@ -15,8 +15,25 @@ const espnProxy = {
   },
 }
 
+// News feeds: one same-origin path per publisher (RSS has no CORS headers). The upstream URLs must be
+// the final ones, since a proxy does not follow redirects (arsenalinsider.com 301s to www.).
+// Keep in sync with the /feeds/* rewrites in vercel.json.
+const feedProxy = (target: string, path: string) => ({
+  target,
+  changeOrigin: true,
+  rewrite: () => path,
+  headers: { 'user-agent': 'Highbury/0.1 (personal Arsenal fan app)' },
+})
+const newsProxy = {
+  '/feeds/bbc': feedProxy('https://feeds.bbci.co.uk', '/sport/football/teams/arsenal/rss.xml'),
+  '/feeds/football-london': feedProxy('https://www.football.london', '/arsenal-fc/?service=rss'),
+  '/feeds/arseblog': feedProxy('https://arseblog.com', '/feed/'),
+  '/feeds/justarsenal': feedProxy('https://www.justarsenal.com', '/feed'),
+  '/feeds/arsenalinsider': feedProxy('https://www.arsenalinsider.com', '/feed/'),
+}
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: { proxy: espnProxy },
-  preview: { proxy: espnProxy },
+  server: { proxy: { ...espnProxy, ...newsProxy } },
+  preview: { proxy: { ...espnProxy, ...newsProxy } },
 })
