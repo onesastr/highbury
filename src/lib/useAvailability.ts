@@ -15,5 +15,5 @@ export function useAvailability(players: Player[] | undefined) {
     () => (players && data ? attachAvailability(players, data) : new Map<string, Availability>()),
     [players, data],
   )
-  return { byPlayer, loading: loading && !data, failed: !data && !!error }
+  return { byPlayer, loading: loading && !data, failed: !data && !!error, reason: error }
 }

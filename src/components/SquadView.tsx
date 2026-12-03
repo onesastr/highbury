@@ -114,7 +114,7 @@ function Stat({ label, value }: { label: string; value: number }) {
 
 export function SquadView() {
   const { data, error, loading, refresh } = usePolled('squad', fetchSquad, () => REFRESH_MS)
-  const { byPlayer, failed: availabilityFailed } = useAvailability(data)
+  const { byPlayer, failed: availabilityFailed, reason } = useAvailability(data)
 
   const report = useMemo(
     () => (data ?? []).flatMap((p) => { const a = byPlayer.get(p.id); return a ? [{ player: p, availability: a }] : [] }),
@@ -135,7 +135,7 @@ export function SquadView() {
       {error && <ErrorNote message={error} onRetry={refresh} />}
       {availabilityFailed && (
         <p className="rounded-xl border border-line bg-card px-4 py-3 text-xs text-dim">
-          Injury news is unavailable right now, so availability is not shown.
+          Injury news is unavailable right now{reason ? ` (${reason})` : ''}, so availability is not shown.
         </p>
       )}
       <AvailabilityReport rows={report} />

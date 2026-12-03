@@ -2,7 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { toPlayerDetail, toPlayers } from '../src/lib/espn.ts'
-import { attachAvailability, toAvailability } from '../src/lib/fpl.ts'
+import { GET, toAvailability } from '../api/availability.ts'
+import { attachAvailability, describeFailure, parseAvailability } from '../src/lib/fpl.ts'
 import { buildTitleRace, raceHeadline } from '../src/lib/titleRace.ts'
 import type { TableRow } from '../src/lib/types.ts'
 
@@ -34,22 +35,83 @@ test('roster: unplaceable or unidentified entries are skipped, not half-rendered
   assert.deepEqual(toPlayers({}), [])
 })
 
-// ---- availability ----
-const avail = toAvailability(load('fpl-arsenal'))
+// ---- availability: server function (api/availability.ts) ----
+const fplFixture = load('fpl-arsenal')
+const rows = toAvailability(fplFixture)
+const avail = parseAvailability({ players: rows }) // what the phone ends up with
 
-test('availability: only other-than-available Arsenal players, keyed by date of birth', () => {
-  assert.equal(avail.get('2001-09-05')?.status, 'injured') // Saka
-  assert.match(avail.get('2001-09-05')?.news ?? '', /Expected back 20 Dec/)
-  assert.equal(avail.get('2001-09-05')?.chance, 0)
-  assert.equal(avail.has('1999-06-11'), false) // Havertz is available
+test('function: only non-available Arsenal players, as slim rows keyed by date of birth', () => {
+  const saka = rows.find((r) => r.dob === '2001-09-05')!
+  assert.deepEqual([saka.status, saka.chance], ['injured', 0])
+  assert.match(saka.news, /Expected back 20 Dec/)
+  assert.equal(rows.some((r) => r.dob === '1999-06-11'), false) // Havertz is available
+  assert.ok(JSON.stringify(rows).length < 2000, 'payload should be tiny, not the 1.8MB league feed')
 })
 
-test('availability: another club\'s player with the same birth date cannot leak onto Arsenal', () => {
+test('function: another club\'s player with the same birth date cannot leak onto Arsenal', () => {
   // The fixture has an Aston Villa decoy born on Saka's birthday with a different news line.
-  assert.equal(avail.get('2001-09-05')?.news.includes('Other club'), false)
+  assert.equal(rows.filter((r) => r.dob === '2001-09-05').length, 1)
+  assert.equal(rows.some((r) => r.news.includes('Other club')), false)
 })
 
-test('availability: attaches to the current roster; players who have left drop out', () => {
+test('function: a payload with no Arsenal throws instead of reporting "everyone is fit"', () => {
+  assert.throws(() => toAvailability({}), /no-team/)
+  assert.throws(() => toAvailability({ teams: [{ id: 9, name: 'Other' }], elements: [] }), /no-team/)
+  assert.throws(() => toAvailability({ teams: [{ id: 1, name: 'Arsenal' }] }), /no-team/)
+})
+
+// Stand-in for FPL: the function under test is the real GET, only the network is replaced.
+async function callWith(fetchImpl: () => Promise<Response>) {
+  const realFetch = globalThis.fetch
+  globalThis.fetch = fetchImpl as typeof fetch
+  try {
+    const res = await GET()
+    return { res, body: await res.json() }
+  } finally {
+    globalThis.fetch = realFetch
+  }
+}
+
+test('function GET: success is slim, JSON, and CDN-cacheable', async () => {
+  const { res, body } = await callWith(async () => new Response(JSON.stringify(fplFixture), { status: 200 }))
+  assert.equal(res.status, 200)
+  assert.match(res.headers.get('content-type') ?? '', /application\/json/)
+  assert.match(res.headers.get('cache-control') ?? '', /s-maxage=300/)
+  assert.equal(body.players.length, rows.length)
+  assert.ok(!Number.isNaN(Date.parse(body.fetchedAt)))
+})
+
+test('function GET: FPL answering 403 (e.g. blocking cloud servers) reports the status and is never cached', async () => {
+  const { res, body } = await callWith(async () => new Response('denied', { status: 403 }))
+  assert.equal(res.status, 502)
+  assert.deepEqual(body, { error: 'upstream', status: 403 })
+  assert.equal(res.headers.get('cache-control'), 'no-store')
+})
+
+test('function GET: network failure, junk body and missing team each get a distinct error', async () => {
+  assert.equal((await callWith(async () => { throw new TypeError('fetch failed') })).body.error, 'unreachable')
+  assert.equal((await callWith(async () => new Response('<html>nope</html>', { status: 200 }))).body.error, 'bad-json')
+  assert.equal((await callWith(async () => new Response('{"teams":[],"elements":[]}', { status: 200 }))).body.error, 'no-team')
+})
+
+// ---- availability: client ----
+test('client: failure reasons are readable, whatever the function said', () => {
+  assert.match(describeFailure(502, { error: 'upstream', status: 403 }), /answered 403/)
+  assert.match(describeFailure(502, { error: 'unreachable' }), /couldn't reach/)
+  assert.match(describeFailure(502, { error: 'bad-json' }), /unreadable/)
+  assert.match(describeFailure(404, null), /answered 404/) // e.g. the route is missing: an HTML 404 page, no JSON
+})
+
+test('client: parseAvailability keeps valid rows, drops junk, rejects a wrong-shaped reply', () => {
+  assert.equal(avail.get('2001-09-05')?.status, 'injured')
+  const mixed = parseAvailability({ players: [rows[0], null, { dob: '', status: 'injured' }, { dob: '2000-01-01', status: 'on-fire' }, { dob: '2000-01-02', status: 'doubtful' }] })
+  assert.deepEqual([...mixed.keys()].sort(), [rows[0].dob, '2000-01-02'].sort())
+  assert.equal(mixed.get('2000-01-02')?.chance, null)
+  assert.throws(() => parseAvailability({}), /unexpected/)
+  assert.throws(() => parseAvailability(null), /unexpected/)
+})
+
+test('client: availability attaches to the current roster; players who have left drop out', () => {
   const byPlayer = attachAvailability(players, avail)
   assert.equal(byPlayer.get(byName('Bukayo Saka').id)?.status, 'injured')
   assert.equal(byPlayer.get(byName('Martín Zubimendi').id)?.status, 'injured')
@@ -58,15 +120,10 @@ test('availability: attaches to the current roster; players who have left drop o
   assert.equal(byPlayer.size, 2)
 })
 
-test('availability: the join survives name differences ("Bruno G." vs "Bruno Guimarães")', () => {
+test('client: the join survives name differences ("Bruno G." vs "Bruno Guimarães")', () => {
   const bruno = byName('Bruno Guimarães')
   const withBruno = new Map(avail).set(bruno.dob, { status: 'doubtful', news: 'Knock', chance: 75, addedAt: '' })
   assert.equal(attachAvailability(players, withBruno).get(bruno.id)?.chance, 75)
-})
-
-test('availability: a missing Arsenal team or empty payload yields an empty map', () => {
-  assert.equal(toAvailability({}).size, 0)
-  assert.equal(toAvailability({ teams: [{ id: 9, name: 'Other' }], elements: [] }).size, 0)
 })
 
 // ---- player detail ----

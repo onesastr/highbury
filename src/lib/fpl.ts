@@ -1,40 +1,49 @@
-// Availability (injuries, suspensions) from the Fantasy Premier League API. ESPN's injury feed is
-// empty for soccer (probed: zero entries league-wide), and FPL publishes news with return dates.
-// Unofficial and unlicensed like ESPN's feed, so this file is the one place that knows its shape.
+// Client side of availability (injuries, suspensions). The data comes from our own function,
+// /api/availability, which fetches the Fantasy Premier League feed server-side and trims it to
+// Arsenal. ESPN's own injury feed is empty for soccer (probed: zero entries league-wide).
 import type { Availability, AvailabilityStatus, Player } from './types'
 
-const ARSENAL_FPL_NAME = 'Arsenal'
-const BASE = typeof window === 'undefined' ? 'https://fantasy.premierleague.com/api' : '/fpl'
+const ENDPOINT = '/api/availability'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Json = any
 
-// FPL status codes: a available, d doubtful, i injured, s suspended, u unavailable (loan, sold, other), n not in squad.
-const STATUS: Record<string, AvailabilityStatus> = { d: 'doubtful', i: 'injured', s: 'suspended', u: 'unavailable', n: 'unavailable' }
+const STATUSES = new Set<string>(['injured', 'doubtful', 'suspended', 'unavailable'])
 
-/** Players with a non-available status, keyed by date of birth. */
-export function toAvailability(bootstrap: Json): Map<string, Availability> {
-  const team = (bootstrap.teams ?? []).find((t: Json) => t.name === ARSENAL_FPL_NAME)
+/** Turns the function's error body into something a fan can read. Pure, so it is unit-tested. */
+export function describeFailure(httpStatus: number, body: Json): string {
+  switch (body?.error) {
+    case 'upstream': return `the Premier League's data feed answered ${body.status}`
+    case 'unreachable': return "couldn't reach the Premier League's data feed"
+    case 'bad-json': return "the Premier League's data feed sent an unreadable reply"
+    case 'no-team': return "the Premier League's data had no Arsenal squad in it"
+    default: return `injury service answered ${httpStatus}`
+  }
+}
+
+/**
+ * The payload is the function's own output, but it still crosses a network: validate every row and
+ * keep a joinable date of birth, or drop the row. Players are keyed by DOB because FPL and ESPN spell
+ * names differently ("Bruno G." vs "Bruno Guimarães"; DOB matched 23/23 in probing).
+ */
+export function parseAvailability(payload: Json): Map<string, Availability> {
+  if (!Array.isArray(payload?.players)) throw new Error('injury service sent an unexpected reply')
   const out = new Map<string, Availability>()
-  if (!team) return out
-  for (const p of bootstrap.elements ?? []) {
-    const status = STATUS[p.status]
-    const dob = String(p.birth_date ?? '')
-    if (p.team !== team.id || !status || !dob) continue
-    out.set(dob, {
-      status,
-      news: String(p.news ?? ''),
-      chance: typeof p.chance_of_playing_next_round === 'number' ? p.chance_of_playing_next_round : null,
-      addedAt: String(p.news_added ?? ''),
+  for (const p of payload.players) {
+    if (!p || typeof p.dob !== 'string' || !p.dob || !STATUSES.has(p.status)) continue
+    out.set(p.dob, {
+      status: p.status as AvailabilityStatus,
+      news: typeof p.news === 'string' ? p.news : '',
+      chance: typeof p.chance === 'number' ? p.chance : null,
+      addedAt: typeof p.addedAt === 'string' ? p.addedAt : '',
     })
   }
   return out
 }
 
 /**
- * FPL and ESPN spell names differently ("Bruno G." vs "Bruno Guimarães"; probed: name matching missed
- * him), but date of birth is exact and unique within a squad. A bonus: FPL still lists players who
- * have since left. They have no match in the current ESPN roster, so they drop out here by themselves.
+ * Availability by date of birth -> by ESPN player id. Anyone FPL still lists but ESPN's roster no
+ * longer has (sold, loaned out) has nothing to attach to, so they drop out here by themselves.
  */
 export function attachAvailability(players: Player[], availability: Map<string, Availability>): Map<string, Availability> {
   const byPlayer = new Map<string, Availability>()
@@ -46,7 +55,20 @@ export function attachAvailability(players: Player[], availability: Map<string, 
 }
 
 export async function fetchAvailability(signal?: AbortSignal): Promise<Map<string, Availability>> {
-  const res = await fetch(`${BASE}/bootstrap-static/`, { signal })
-  if (!res.ok) throw new Error(`FPL ${res.status}`)
-  return toAvailability(await res.json())
+  let res: Response
+  try {
+    res = await fetch(ENDPOINT, { signal })
+  } catch (e) {
+    if (signal?.aborted) throw e // a cancelled request is not a failure to report
+    throw new Error('no connection to the Highbury server')
+  }
+  let body: Json
+  try {
+    body = await res.json()
+  } catch {
+    // An HTML page here usually means the route doesn't exist on this server at all.
+    throw new Error(res.ok ? 'injury service sent an unreadable reply' : describeFailure(res.status, null))
+  }
+  if (!res.ok) throw new Error(describeFailure(res.status, body))
+  return parseAvailability(body)
 }
