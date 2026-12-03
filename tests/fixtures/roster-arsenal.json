@@ -1,0 +1,1341 @@
+{
+ "athletes": [
+  {
+   "id": "196176",
+   "firstName": "David",
+   "lastName": "Raya",
+   "fullName": "David Raya",
+   "displayName": "David Raya",
+   "shortName": "D. Raya",
+   "weight": 174.0,
+   "displayWeight": "174 lbs",
+   "height": 72.0,
+   "displayHeight": "6' 0\"",
+   "age": 31,
+   "dateOfBirth": "1995-09-15T07:00Z",
+   "gender": "MALE",
+   "citizenship": "Spain",
+   "citizenshipCountry": {
+    "alternateId": "13",
+    "abbreviation": "ESP"
+   },
+   "slug": "david-raya",
+   "jersey": "1",
+   "flag": {
+    "href": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+    "alt": "Spain",
+    "rel": [
+     "country-flag"
+    ]
+   },
+   "position": {
+    "id": "1",
+    "name": "Goalkeeper",
+    "displayName": "Goalkeeper",
+    "abbreviation": "G",
+    "leaf": false
+   },
+   "injuries": [],
+   "statistics": {
+    "splits": {
+     "id": "0",
+     "name": "Total",
+     "abbreviation": "Total",
+     "type": "total",
+     "categories": [
+      {
+       "name": "general",
+       "displayName": "General",
+       "shortDisplayName": "General",
+       "abbreviation": "gen",
+       "summary": "",
+       "stats": [
+        {
+         "name": "foulsCommitted",
+         "displayName": "Fouls Committed",
+         "shortDisplayName": "FC",
+         "description": "The number of fouls comitted by a player or team.",
+         "abbreviation": "FC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "foulsSuffered",
+         "displayName": "Fouls Suffered",
+         "shortDisplayName": "FA",
+         "description": "The number of fouls suffered by a player or team.",
+         "abbreviation": "FA",
+         "value": 10.0,
+         "displayValue": "10"
+        },
+        {
+         "name": "redCards",
+         "displayName": "Red Cards",
+         "shortDisplayName": "RC",
+         "description": "The number of red cards that have been issued.",
+         "abbreviation": "RC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "yellowCards",
+         "displayName": "Yellow Cards",
+         "shortDisplayName": "YC",
+         "description": "The number of yellow cards accumulated.",
+         "abbreviation": "YC",
+         "value": 1.0,
+         "displayValue": "1"
+        },
+        {
+         "name": "ownGoals",
+         "displayName": "Own Goals",
+         "shortDisplayName": "OG",
+         "description": "The number of own goals conceded.",
+         "abbreviation": "OG",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "appearances",
+         "displayName": "Appearances",
+         "shortDisplayName": "APP",
+         "description": "The number of times a player has made an appearance in a match.",
+         "abbreviation": "APP",
+         "value": 13.0,
+         "displayValue": "13"
+        },
+        {
+         "name": "subIns",
+         "displayName": "Substitute Appearances",
+         "shortDisplayName": "SUBIN",
+         "description": "The number of times a player has come on a sub in a match.",
+         "abbreviation": "SUB",
+         "value": 0.0,
+         "displayValue": "0"
+        }
+       ]
+      },
+      {
+       "name": "offensive",
+       "displayName": "Offensive",
+       "shortDisplayName": "Offensive",
+       "abbreviation": "off",
+       "summary": "",
+       "stats": [
+        {
+         "name": "goalAssists",
+         "displayName": "Assists",
+         "shortDisplayName": "A",
+         "description": "The number of assists.",
+         "abbreviation": "A",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "offsides",
+         "displayName": "Offsides",
+         "shortDisplayName": "OFF",
+         "description": "The number of times a player or team gets caught offside.",
+         "abbreviation": "OFF",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "shotsOnTarget",
+         "displayName": "Shots On Goal",
+         "shortDisplayName": "SOG",
+         "description": "The number of shots that are on goal.",
+         "abbreviation": "SOG",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "totalShots",
+         "displayName": "Shots",
+         "shortDisplayName": "SHOT",
+         "description": "The number of shots attempted.",
+         "abbreviation": "SHOT",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "totalGoals",
+         "displayName": "Total Goals",
+         "shortDisplayName": "G",
+         "description": "The number of goals scored against the opposing team.",
+         "abbreviation": "G",
+         "value": 0.0,
+         "displayValue": "0"
+        }
+       ]
+      },
+      {
+       "name": "goalKeeping",
+       "displayName": "Goal Keeping",
+       "shortDisplayName": "Goal Keeping",
+       "abbreviation": "gk",
+       "summary": "",
+       "stats": [
+        {
+         "name": "saves",
+         "displayName": "Saves",
+         "shortDisplayName": "SV",
+         "description": "The number of times a goalkeeper makes a save.",
+         "abbreviation": "SV",
+         "value": 27.0,
+         "displayValue": "27"
+        },
+        {
+         "name": "shotsFaced",
+         "displayName": "Shots Faced",
+         "shortDisplayName": "SHF",
+         "description": "The number of shots on target a goalkeeper has faced.",
+         "abbreviation": "SHF",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "goalsConceded",
+         "displayName": "Goals Against",
+         "shortDisplayName": "GA",
+         "description": "The number of goals allowed by the goalkeeper.",
+         "abbreviation": "GA",
+         "value": 10.0,
+         "displayValue": "10"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "265921",
+   "firstName": "Illan",
+   "middleName": "",
+   "lastName": "Meslier",
+   "fullName": "Illan Meslier",
+   "displayName": "Illan Meslier",
+   "shortName": "I. Meslier",
+   "weight": 161.0,
+   "displayWeight": "161 lbs",
+   "height": 78.0,
+   "displayHeight": "6' 6\"",
+   "age": 26,
+   "dateOfBirth": "2000-03-02T08:00Z",
+   "gender": "MALE",
+   "citizenship": "France",
+   "citizenshipCountry": {
+    "alternateId": "7",
+    "abbreviation": "FRA"
+   },
+   "slug": "illan-meslier",
+   "jersey": "30",
+   "flag": {
+    "href": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+    "alt": "France",
+    "rel": [
+     "country-flag"
+    ]
+   },
+   "position": {
+    "id": "1",
+    "name": "Goalkeeper",
+    "displayName": "Goalkeeper",
+    "abbreviation": "G",
+    "leaf": false
+   },
+   "injuries": [],
+   "statistics": {
+    "splits": {
+     "id": "0",
+     "name": "Total",
+     "abbreviation": "Total",
+     "type": "total",
+     "categories": [
+      {
+       "name": "general",
+       "displayName": "General",
+       "shortDisplayName": "General",
+       "abbreviation": "gen",
+       "summary": "",
+       "stats": [
+        {
+         "name": "foulsCommitted",
+         "displayName": "Fouls Committed",
+         "shortDisplayName": "FC",
+         "description": "The number of fouls comitted by a player or team.",
+         "abbreviation": "FC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "foulsSuffered",
+         "displayName": "Fouls Suffered",
+         "shortDisplayName": "FA",
+         "description": "The number of fouls suffered by a player or team.",
+         "abbreviation": "FA",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "redCards",
+         "displayName": "Red Cards",
+         "shortDisplayName": "RC",
+         "description": "The number of red cards that have been issued.",
+         "abbreviation": "RC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "yellowCards",
+         "displayName": "Yellow Cards",
+         "shortDisplayName": "YC",
+         "description": "The number of yellow cards accumulated.",
+         "abbreviation": "YC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "ownGoals",
+         "displayName": "Own Goals",
+         "shortDisplayName": "OG",
+         "description": "The number of own goals conceded.",
+         "abbreviation": "OG",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "appearances",
+         "displayName": "Appearances",
+         "shortDisplayName": "APP",
+         "description": "The number of times a player has made an appearance in a match.",
+         "abbreviation": "APP",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "subIns",
+         "displayName": "Substitute Appearances",
+         "shortDisplayName": "SUBIN",
+         "description": "The number of times a player has come on a sub in a match.",
+         "abbreviation": "SUB",
+         "value": 0.0,
+         "displayValue": "0"
+        }
+       ]
+      },
+      {
+       "name": "offensive",
+       "displayName": "Offensive",
+       "shortDisplayName": "Offensive",
+       "abbreviation": "off",
+       "summary": "",
+       "stats": [
+        {
+         "name": "goalAssists",
+         "displayName": "Assists",
+         "shortDisplayName": "A",
+         "description": "The number of assists.",
+         "abbreviation": "A",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "offsides",
+         "displayName": "Offsides",
+         "shortDisplayName": "OFF",
+         "description": "The number of times a player or team gets caught offside.",
+         "abbreviation": "OFF",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "shotsOnTarget",
+         "displayName": "Shots On Goal",
+         "shortDisplayName": "SOG",
+         "description": "The number of shots that are on goal.",
+         "abbreviation": "SOG",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "totalShots",
+         "displayName": "Shots",
+         "shortDisplayName": "SHOT",
+         "description": "The number of shots attempted.",
+         "abbreviation": "SHOT",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "totalGoals",
+         "displayName": "Total Goals",
+         "shortDisplayName": "G",
+         "description": "The number of goals scored against the opposing team.",
+         "abbreviation": "G",
+         "value": 0.0,
+         "displayValue": "0"
+        }
+       ]
+      },
+      {
+       "name": "goalKeeping",
+       "displayName": "Goal Keeping",
+       "shortDisplayName": "Goal Keeping",
+       "abbreviation": "gk",
+       "summary": "",
+       "stats": [
+        {
+         "name": "saves",
+         "displayName": "Saves",
+         "shortDisplayName": "SV",
+         "description": "The number of times a goalkeeper makes a save.",
+         "abbreviation": "SV",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "shotsFaced",
+         "displayName": "Shots Faced",
+         "shortDisplayName": "SHF",
+         "description": "The number of shots on target a goalkeeper has faced.",
+         "abbreviation": "SHF",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "goalsConceded",
+         "displayName": "Goals Against",
+         "shortDisplayName": "GA",
+         "description": "The number of goals allowed by the goalkeeper.",
+         "abbreviation": "GA",
+         "value": 0.0,
+         "displayValue": "0"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "390095",
+   "firstName": "Jack",
+   "lastName": "Porter",
+   "fullName": "Jack Porter",
+   "displayName": "Jack Porter",
+   "shortName": "J. Porter",
+   "weight": 163.0,
+   "displayWeight": "163 lbs",
+   "height": 73.0,
+   "displayHeight": "6' 1\"",
+   "age": 18,
+   "dateOfBirth": "2008-07-15T07:00Z",
+   "gender": "MALE",
+   "citizenship": "England",
+   "citizenshipCountry": {
+    "alternateId": "31",
+    "abbreviation": "ENG"
+   },
+   "slug": "jack-porter",
+   "jersey": "55",
+   "flag": {
+    "href": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+    "alt": "England",
+    "rel": [
+     "country-flag"
+    ]
+   },
+   "position": {
+    "id": "1",
+    "name": "Goalkeeper",
+    "displayName": "Goalkeeper",
+    "abbreviation": "G",
+    "leaf": false
+   },
+   "injuries": [],
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "218522",
+   "firstName": "Bruno",
+   "middleName": "",
+   "lastName": "Guimarães",
+   "fullName": "Bruno Guimarães",
+   "displayName": "Bruno Guimarães",
+   "shortName": "B. Guimarães",
+   "weight": 172.0,
+   "displayWeight": "172 lbs",
+   "height": 72.0,
+   "displayHeight": "6' 0\"",
+   "age": 29,
+   "dateOfBirth": "1997-11-16T08:00Z",
+   "gender": "MALE",
+   "citizenship": "Brazil",
+   "citizenshipCountry": {
+    "alternateId": "20",
+    "abbreviation": "BRA"
+   },
+   "slug": "bruno-guimaraes",
+   "jersey": "39",
+   "flag": {
+    "href": "https://a.espncdn.com/i/teamlogos/countries/500/bra.png",
+    "alt": "Brazil",
+    "rel": [
+     "country-flag"
+    ]
+   },
+   "position": {
+    "id": "10",
+    "name": "Midfielder",
+    "displayName": "Midfielder",
+    "abbreviation": "M",
+    "leaf": false
+   },
+   "injuries": [],
+   "statistics": {
+    "splits": {
+     "id": "0",
+     "name": "Total",
+     "abbreviation": "Total",
+     "type": "total",
+     "categories": [
+      {
+       "name": "general",
+       "displayName": "General",
+       "shortDisplayName": "General",
+       "abbreviation": "gen",
+       "summary": "",
+       "stats": [
+        {
+         "name": "foulsCommitted",
+         "displayName": "Fouls Committed",
+         "shortDisplayName": "FC",
+         "description": "The number of fouls comitted by a player or team.",
+         "abbreviation": "FC",
+         "value": 8.0,
+         "displayValue": "8"
+        },
+        {
+         "name": "foulsSuffered",
+         "displayName": "Fouls Suffered",
+         "shortDisplayName": "FA",
+         "description": "The number of fouls suffered by a player or team.",
+         "abbreviation": "FA",
+         "value": 19.0,
+         "displayValue": "19"
+        },
+        {
+         "name": "redCards",
+         "displayName": "Red Cards",
+         "shortDisplayName": "RC",
+         "description": "The number of red cards that have been issued.",
+         "abbreviation": "RC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "yellowCards",
+         "displayName": "Yellow Cards",
+         "shortDisplayName": "YC",
+         "description": "The number of yellow cards accumulated.",
+         "abbreviation": "YC",
+         "value": 2.0,
+         "displayValue": "2"
+        },
+        {
+         "name": "ownGoals",
+         "displayName": "Own Goals",
+         "shortDisplayName": "OG",
+         "description": "The number of own goals conceded.",
+         "abbreviation": "OG",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "appearances",
+         "displayName": "Appearances",
+         "shortDisplayName": "APP",
+         "description": "The number of times a player has made an appearance in a match.",
+         "abbreviation": "APP",
+         "value": 11.0,
+         "displayValue": "11"
+        },
+        {
+         "name": "subIns",
+         "displayName": "Substitute Appearances",
+         "shortDisplayName": "SUBIN",
+         "description": "The number of times a player has come on a sub in a match.",
+         "abbreviation": "SUB",
+         "value": 4.0,
+         "displayValue": "4"
+        }
+       ]
+      },
+      {
+       "name": "offensive",
+       "displayName": "Offensive",
+       "shortDisplayName": "Offensive",
+       "abbreviation": "off",
+       "summary": "",
+       "stats": [
+        {
+         "name": "goalAssists",
+         "displayName": "Assists",
+         "shortDisplayName": "A",
+         "description": "The number of assists.",
+         "abbreviation": "A",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "offsides",
+         "displayName": "Offsides",
+         "shortDisplayName": "OFF",
+         "description": "The number of times a player or team gets caught offside.",
+         "abbreviation": "OFF",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "shotsOnTarget",
+         "displayName": "Shots On Goal",
+         "shortDisplayName": "SOG",
+         "description": "The number of shots that are on goal.",
+         "abbreviation": "SOG",
+         "value": 3.0,
+         "displayValue": "3"
+        },
+        {
+         "name": "totalShots",
+         "displayName": "Shots",
+         "shortDisplayName": "SHOT",
+         "description": "The number of shots attempted.",
+         "abbreviation": "SHOT",
+         "value": 10.0,
+         "displayValue": "10"
+        },
+        {
+         "name": "totalGoals",
+         "displayName": "Total Goals",
+         "shortDisplayName": "G",
+         "description": "The number of goals scored against the opposing team.",
+         "abbreviation": "G",
+         "value": 2.0,
+         "displayValue": "2"
+        }
+       ]
+      },
+      {
+       "name": "goalKeeping",
+       "displayName": "Goal Keeping",
+       "shortDisplayName": "Goal Keeping",
+       "abbreviation": "gk",
+       "summary": "",
+       "stats": [
+        {
+         "name": "saves",
+         "displayName": "Saves",
+         "shortDisplayName": "SV",
+         "description": "The number of times a goalkeeper makes a save.",
+         "abbreviation": "SV",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "shotsFaced",
+         "displayName": "Shots Faced",
+         "shortDisplayName": "SHF",
+         "description": "The number of shots on target a goalkeeper has faced.",
+         "abbreviation": "SHF",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "goalsConceded",
+         "displayName": "Goals Against",
+         "shortDisplayName": "GA",
+         "description": "The number of goals allowed by the goalkeeper.",
+         "abbreviation": "GA",
+         "value": 7.0,
+         "displayValue": "7"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "287266",
+   "firstName": "Martín",
+   "middleName": "",
+   "lastName": "Zubimendi",
+   "fullName": "Martín Zubimendi",
+   "displayName": "Martín Zubimendi",
+   "shortName": "M. Zubimendi",
+   "weight": 161.0,
+   "displayWeight": "161 lbs",
+   "height": 71.0,
+   "displayHeight": "5' 11\"",
+   "age": 27,
+   "dateOfBirth": "1999-02-02T08:00Z",
+   "gender": "MALE",
+   "citizenship": "Spain",
+   "citizenshipCountry": {
+    "alternateId": "13",
+    "abbreviation": "ESP"
+   },
+   "slug": "martin-zubimendi",
+   "jersey": "36",
+   "flag": {
+    "href": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+    "alt": "Spain",
+    "rel": [
+     "country-flag"
+    ]
+   },
+   "position": {
+    "id": "10",
+    "name": "Midfielder",
+    "displayName": "Midfielder",
+    "abbreviation": "M",
+    "leaf": false
+   },
+   "injuries": [],
+   "statistics": {
+    "splits": {
+     "id": "0",
+     "name": "Total",
+     "abbreviation": "Total",
+     "type": "total",
+     "categories": [
+      {
+       "name": "general",
+       "displayName": "General",
+       "shortDisplayName": "General",
+       "abbreviation": "gen",
+       "summary": "",
+       "stats": [
+        {
+         "name": "foulsCommitted",
+         "displayName": "Fouls Committed",
+         "shortDisplayName": "FC",
+         "description": "The number of fouls comitted by a player or team.",
+         "abbreviation": "FC",
+         "value": 4.0,
+         "displayValue": "4"
+        },
+        {
+         "name": "foulsSuffered",
+         "displayName": "Fouls Suffered",
+         "shortDisplayName": "FA",
+         "description": "The number of fouls suffered by a player or team.",
+         "abbreviation": "FA",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "redCards",
+         "displayName": "Red Cards",
+         "shortDisplayName": "RC",
+         "description": "The number of red cards that have been issued.",
+         "abbreviation": "RC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "yellowCards",
+         "displayName": "Yellow Cards",
+         "shortDisplayName": "YC",
+         "description": "The number of yellow cards accumulated.",
+         "abbreviation": "YC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "ownGoals",
+         "displayName": "Own Goals",
+         "shortDisplayName": "OG",
+         "description": "The number of own goals conceded.",
+         "abbreviation": "OG",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "appearances",
+         "displayName": "Appearances",
+         "shortDisplayName": "APP",
+         "description": "The number of times a player has made an appearance in a match.",
+         "abbreviation": "APP",
+         "value": 7.0,
+         "displayValue": "7"
+        },
+        {
+         "name": "subIns",
+         "displayName": "Substitute Appearances",
+         "shortDisplayName": "SUBIN",
+         "description": "The number of times a player has come on a sub in a match.",
+         "abbreviation": "SUB",
+         "value": 7.0,
+         "displayValue": "7"
+        }
+       ]
+      },
+      {
+       "name": "offensive",
+       "displayName": "Offensive",
+       "shortDisplayName": "Offensive",
+       "abbreviation": "off",
+       "summary": "",
+       "stats": [
+        {
+         "name": "goalAssists",
+         "displayName": "Assists",
+         "shortDisplayName": "A",
+         "description": "The number of assists.",
+         "abbreviation": "A",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "offsides",
+         "displayName": "Offsides",
+         "shortDisplayName": "OFF",
+         "description": "The number of times a player or team gets caught offside.",
+         "abbreviation": "OFF",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "shotsOnTarget",
+         "displayName": "Shots On Goal",
+         "shortDisplayName": "SOG",
+         "description": "The number of shots that are on goal.",
+         "abbreviation": "SOG",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "totalShots",
+         "displayName": "Shots",
+         "shortDisplayName": "SHOT",
+         "description": "The number of shots attempted.",
+         "abbreviation": "SHOT",
+         "value": 3.0,
+         "displayValue": "3"
+        },
+        {
+         "name": "totalGoals",
+         "displayName": "Total Goals",
+         "shortDisplayName": "G",
+         "description": "The number of goals scored against the opposing team.",
+         "abbreviation": "G",
+         "value": 0.0,
+         "displayValue": "0"
+        }
+       ]
+      },
+      {
+       "name": "goalKeeping",
+       "displayName": "Goal Keeping",
+       "shortDisplayName": "Goal Keeping",
+       "abbreviation": "gk",
+       "summary": "",
+       "stats": [
+        {
+         "name": "saves",
+         "displayName": "Saves",
+         "shortDisplayName": "SV",
+         "description": "The number of times a goalkeeper makes a save.",
+         "abbreviation": "SV",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "shotsFaced",
+         "displayName": "Shots Faced",
+         "shortDisplayName": "SHF",
+         "description": "The number of shots on target a goalkeeper has faced.",
+         "abbreviation": "SHF",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "goalsConceded",
+         "displayName": "Goals Against",
+         "shortDisplayName": "GA",
+         "description": "The number of goals allowed by the goalkeeper.",
+         "abbreviation": "GA",
+         "value": 0.0,
+         "displayValue": "0"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "231182",
+   "firstName": "Kai",
+   "lastName": "Havertz",
+   "fullName": "Kai Havertz",
+   "displayName": "Kai Havertz",
+   "shortName": "K. Havertz",
+   "weight": 183.0,
+   "displayWeight": "183 lbs",
+   "height": 76.0,
+   "displayHeight": "6' 4\"",
+   "age": 27,
+   "dateOfBirth": "1999-06-11T07:00Z",
+   "gender": "MALE",
+   "citizenship": "Germany",
+   "citizenshipCountry": {
+    "alternateId": "8",
+    "abbreviation": "GER"
+   },
+   "slug": "kai-havertz",
+   "jersey": "29",
+   "flag": {
+    "href": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+    "alt": "Germany",
+    "rel": [
+     "country-flag"
+    ]
+   },
+   "position": {
+    "id": "19",
+    "name": "Forward",
+    "displayName": "Forward",
+    "abbreviation": "F",
+    "leaf": false
+   },
+   "injuries": [],
+   "statistics": {
+    "splits": {
+     "id": "0",
+     "name": "Total",
+     "abbreviation": "Total",
+     "type": "total",
+     "categories": [
+      {
+       "name": "general",
+       "displayName": "General",
+       "shortDisplayName": "General",
+       "abbreviation": "gen",
+       "summary": "",
+       "stats": [
+        {
+         "name": "foulsCommitted",
+         "displayName": "Fouls Committed",
+         "shortDisplayName": "FC",
+         "description": "The number of fouls comitted by a player or team.",
+         "abbreviation": "FC",
+         "value": 13.0,
+         "displayValue": "13"
+        },
+        {
+         "name": "foulsSuffered",
+         "displayName": "Fouls Suffered",
+         "shortDisplayName": "FA",
+         "description": "The number of fouls suffered by a player or team.",
+         "abbreviation": "FA",
+         "value": 13.0,
+         "displayValue": "13"
+        },
+        {
+         "name": "redCards",
+         "displayName": "Red Cards",
+         "shortDisplayName": "RC",
+         "description": "The number of red cards that have been issued.",
+         "abbreviation": "RC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "yellowCards",
+         "displayName": "Yellow Cards",
+         "shortDisplayName": "YC",
+         "description": "The number of yellow cards accumulated.",
+         "abbreviation": "YC",
+         "value": 1.0,
+         "displayValue": "1"
+        },
+        {
+         "name": "ownGoals",
+         "displayName": "Own Goals",
+         "shortDisplayName": "OG",
+         "description": "The number of own goals conceded.",
+         "abbreviation": "OG",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "appearances",
+         "displayName": "Appearances",
+         "shortDisplayName": "APP",
+         "description": "The number of times a player has made an appearance in a match.",
+         "abbreviation": "APP",
+         "value": 13.0,
+         "displayValue": "13"
+        },
+        {
+         "name": "subIns",
+         "displayName": "Substitute Appearances",
+         "shortDisplayName": "SUBIN",
+         "description": "The number of times a player has come on a sub in a match.",
+         "abbreviation": "SUB",
+         "value": 2.0,
+         "displayValue": "2"
+        }
+       ]
+      },
+      {
+       "name": "offensive",
+       "displayName": "Offensive",
+       "shortDisplayName": "Offensive",
+       "abbreviation": "off",
+       "summary": "",
+       "stats": [
+        {
+         "name": "goalAssists",
+         "displayName": "Assists",
+         "shortDisplayName": "A",
+         "description": "The number of assists.",
+         "abbreviation": "A",
+         "value": 1.0,
+         "displayValue": "1"
+        },
+        {
+         "name": "offsides",
+         "displayName": "Offsides",
+         "shortDisplayName": "OFF",
+         "description": "The number of times a player or team gets caught offside.",
+         "abbreviation": "OFF",
+         "value": 16.0,
+         "displayValue": "16"
+        },
+        {
+         "name": "shotsOnTarget",
+         "displayName": "Shots On Goal",
+         "shortDisplayName": "SOG",
+         "description": "The number of shots that are on goal.",
+         "abbreviation": "SOG",
+         "value": 9.0,
+         "displayValue": "9"
+        },
+        {
+         "name": "totalShots",
+         "displayName": "Shots",
+         "shortDisplayName": "SHOT",
+         "description": "The number of shots attempted.",
+         "abbreviation": "SHOT",
+         "value": 19.0,
+         "displayValue": "19"
+        },
+        {
+         "name": "totalGoals",
+         "displayName": "Total Goals",
+         "shortDisplayName": "G",
+         "description": "The number of goals scored against the opposing team.",
+         "abbreviation": "G",
+         "value": 4.0,
+         "displayValue": "4"
+        }
+       ]
+      },
+      {
+       "name": "goalKeeping",
+       "displayName": "Goal Keeping",
+       "shortDisplayName": "Goal Keeping",
+       "abbreviation": "gk",
+       "summary": "",
+       "stats": [
+        {
+         "name": "saves",
+         "displayName": "Saves",
+         "shortDisplayName": "SV",
+         "description": "The number of times a goalkeeper makes a save.",
+         "abbreviation": "SV",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "shotsFaced",
+         "displayName": "Shots Faced",
+         "shortDisplayName": "SHF",
+         "description": "The number of shots on target a goalkeeper has faced.",
+         "abbreviation": "SHF",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "goalsConceded",
+         "displayName": "Goals Against",
+         "shortDisplayName": "GA",
+         "description": "The number of goals allowed by the goalkeeper.",
+         "abbreviation": "GA",
+         "value": 10.0,
+         "displayValue": "10"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "280555",
+   "firstName": "Bukayo",
+   "middleName": "",
+   "lastName": "Saka",
+   "fullName": "Bukayo Saka",
+   "displayName": "Bukayo Saka",
+   "shortName": "B. Saka",
+   "weight": 141.0,
+   "displayWeight": "141 lbs",
+   "height": 70.0,
+   "displayHeight": "5' 10\"",
+   "age": 25,
+   "dateOfBirth": "2001-09-05T07:00Z",
+   "gender": "MALE",
+   "citizenship": "England",
+   "citizenshipCountry": {
+    "alternateId": "31",
+    "abbreviation": "ENG"
+   },
+   "slug": "bukayo-saka",
+   "jersey": "7",
+   "flag": {
+    "href": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+    "alt": "England",
+    "rel": [
+     "country-flag"
+    ]
+   },
+   "position": {
+    "id": "19",
+    "name": "Forward",
+    "displayName": "Forward",
+    "abbreviation": "F",
+    "leaf": false
+   },
+   "injuries": [],
+   "statistics": {
+    "splits": {
+     "id": "0",
+     "name": "Total",
+     "abbreviation": "Total",
+     "type": "total",
+     "categories": [
+      {
+       "name": "general",
+       "displayName": "General",
+       "shortDisplayName": "General",
+       "abbreviation": "gen",
+       "summary": "",
+       "stats": [
+        {
+         "name": "foulsCommitted",
+         "displayName": "Fouls Committed",
+         "shortDisplayName": "FC",
+         "description": "The number of fouls comitted by a player or team.",
+         "abbreviation": "FC",
+         "value": 5.0,
+         "displayValue": "5"
+        },
+        {
+         "name": "foulsSuffered",
+         "displayName": "Fouls Suffered",
+         "shortDisplayName": "FA",
+         "description": "The number of fouls suffered by a player or team.",
+         "abbreviation": "FA",
+         "value": 21.0,
+         "displayValue": "21"
+        },
+        {
+         "name": "redCards",
+         "displayName": "Red Cards",
+         "shortDisplayName": "RC",
+         "description": "The number of red cards that have been issued.",
+         "abbreviation": "RC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "yellowCards",
+         "displayName": "Yellow Cards",
+         "shortDisplayName": "YC",
+         "description": "The number of yellow cards accumulated.",
+         "abbreviation": "YC",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "ownGoals",
+         "displayName": "Own Goals",
+         "shortDisplayName": "OG",
+         "description": "The number of own goals conceded.",
+         "abbreviation": "OG",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "appearances",
+         "displayName": "Appearances",
+         "shortDisplayName": "APP",
+         "description": "The number of times a player has made an appearance in a match.",
+         "abbreviation": "APP",
+         "value": 7.0,
+         "displayValue": "7"
+        },
+        {
+         "name": "subIns",
+         "displayName": "Substitute Appearances",
+         "shortDisplayName": "SUBIN",
+         "description": "The number of times a player has come on a sub in a match.",
+         "abbreviation": "SUB",
+         "value": 0.0,
+         "displayValue": "0"
+        }
+       ]
+      },
+      {
+       "name": "offensive",
+       "displayName": "Offensive",
+       "shortDisplayName": "Offensive",
+       "abbreviation": "off",
+       "summary": "",
+       "stats": [
+        {
+         "name": "goalAssists",
+         "displayName": "Assists",
+         "shortDisplayName": "A",
+         "description": "The number of assists.",
+         "abbreviation": "A",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "offsides",
+         "displayName": "Offsides",
+         "shortDisplayName": "OFF",
+         "description": "The number of times a player or team gets caught offside.",
+         "abbreviation": "OFF",
+         "value": 7.0,
+         "displayValue": "7"
+        },
+        {
+         "name": "shotsOnTarget",
+         "displayName": "Shots On Goal",
+         "shortDisplayName": "SOG",
+         "description": "The number of shots that are on goal.",
+         "abbreviation": "SOG",
+         "value": 10.0,
+         "displayValue": "10"
+        },
+        {
+         "name": "totalShots",
+         "displayName": "Shots",
+         "shortDisplayName": "SHOT",
+         "description": "The number of shots attempted.",
+         "abbreviation": "SHOT",
+         "value": 17.0,
+         "displayValue": "17"
+        },
+        {
+         "name": "totalGoals",
+         "displayName": "Total Goals",
+         "shortDisplayName": "G",
+         "description": "The number of goals scored against the opposing team.",
+         "abbreviation": "G",
+         "value": 3.0,
+         "displayValue": "3"
+        }
+       ]
+      },
+      {
+       "name": "goalKeeping",
+       "displayName": "Goal Keeping",
+       "shortDisplayName": "Goal Keeping",
+       "abbreviation": "gk",
+       "summary": "",
+       "stats": [
+        {
+         "name": "saves",
+         "displayName": "Saves",
+         "shortDisplayName": "SV",
+         "description": "The number of times a goalkeeper makes a save.",
+         "abbreviation": "SV",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "shotsFaced",
+         "displayName": "Shots Faced",
+         "shortDisplayName": "SHF",
+         "description": "The number of shots on target a goalkeeper has faced.",
+         "abbreviation": "SHF",
+         "value": 0.0,
+         "displayValue": "0"
+        },
+        {
+         "name": "goalsConceded",
+         "displayName": "Goals Against",
+         "shortDisplayName": "GA",
+         "description": "The number of goals allowed by the goalkeeper.",
+         "abbreviation": "GA",
+         "value": 5.0,
+         "displayValue": "5"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  }
+ ]
+}

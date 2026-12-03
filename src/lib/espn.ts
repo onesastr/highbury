@@ -1,7 +1,7 @@
 // The ONLY file that knows ESPN's JSON shape. If ESPN changes (it's an unofficial API),
 // or we swap providers, the damage stays in here.
 import type {
-  ClockAnchor, Competition, FormGame, FormResult, H2HGame, Lineup, Match, MatchDetail, MatchState, Play, PreviewData, Side, StatRow, Table, TableRow,
+  ClockAnchor, Competition, CompetitionLine, FormGame, FormResult, H2HGame, Lineup, Match, MatchDetail, MatchState, Play, Player, PlayerDetail, PlayerStats, Position, PreviewData, RecentGame, Side, StatRow, Table, TableRow,
 } from './types'
 
 export const ARSENAL_ID = '359'
@@ -319,4 +319,131 @@ export async function fetchTables(slug: string, signal?: AbortSignal): Promise<T
     rows.sort((a: TableRow, b: TableRow) => a.rank - b.rank)
     return { name: g.name ?? '', rows }
   })
+}
+
+// ---------- squad & players ----------
+
+const POSITIONS: Record<string, Position> = { G: 'GK', D: 'DEF', M: 'MID', F: 'FWD' }
+
+/** Look a stat up by ESPN's name across all of a player's stat categories. */
+function statValue(athlete: Json, name: string): number | null {
+  for (const c of athlete.statistics?.splits?.categories ?? []) {
+    const s = c.stats?.find((x: Json) => x.name === name)
+    if (s) return num(s.value)
+  }
+  return null
+}
+
+function toStatsBlock(a: Json, position: Position): PlayerStats | null {
+  const apps = statValue(a, 'appearances')
+  if (apps === null) return null // no record at all: do not invent zeros for academy call-ups
+  const n = (name: string) => statValue(a, name) ?? 0
+  // ESPN also fills saves/goalsConceded for outfield players (probed: Havertz "10 conceded"), which
+  // would read as nonsense, so keep them for goalkeepers only.
+  const keeper = position === 'GK'
+  return {
+    apps, goals: n('totalGoals'), assists: n('goalAssists'), yellow: n('yellowCards'), red: n('redCards'),
+    shots: n('totalShots'), shotsOnTarget: n('shotsOnTarget'),
+    saves: keeper ? n('saves') : 0, conceded: keeper ? n('goalsConceded') : 0,
+  }
+}
+
+export function toPlayers(roster: Json): Player[] {
+  const out: Player[] = []
+  for (const a of roster.athletes ?? []) {
+    const position = POSITIONS[a.position?.abbreviation]
+    // A player we cannot place on the pitch or identify is not worth a half-broken row.
+    if (!position || !a.id || !a.displayName) continue
+    out.push({
+      id: String(a.id),
+      name: a.displayName,
+      jersey: a.jersey ? String(a.jersey) : '',
+      position,
+      age: typeof a.age === 'number' ? a.age : null,
+      dob: String(a.dateOfBirth ?? '').slice(0, 10),
+      nationality: a.citizenship ?? '',
+      flag: a.flag?.href,
+      stats: toStatsBlock(a, position),
+    })
+  }
+  return out
+}
+
+const SQUAD_TTL_MS = 60_000
+let squadMemo: { at: number; promise: Promise<Player[]> } | null = null
+
+/** Reject when THIS caller cancels, without touching the request other callers share. */
+function untilAborted<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return promise
+  return new Promise<T>((resolve, reject) => {
+    if (signal.aborted) return reject(signal.reason)
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+    promise.then(resolve, reject)
+  })
+}
+
+/**
+ * The roster payload is ~225KB and both the squad list and a player page need it, so reuse a
+ * recent copy instead of downloading it twice when you tap a name. The shared request deliberately
+ * takes NO abort signal: it is used by several callers, and one of them unmounting (React runs every
+ * effect twice in dev) must not cancel it for the rest. Failures are never cached.
+ */
+export function fetchSquad(signal?: AbortSignal): Promise<Player[]> {
+  if (!squadMemo || Date.now() - squadMemo.at >= SQUAD_TTL_MS) {
+    const promise = getJson(`${SITE}/eng.1/teams/${ARSENAL_ID}/roster`).then(toPlayers)
+    const entry = { at: Date.now(), promise }
+    squadMemo = entry
+    promise.catch(() => { if (squadMemo === entry) squadMemo = null })
+  }
+  return untilAborted(squadMemo.promise, signal)
+}
+
+// Club competitions we show. The overview feed also lists internationals, friendlies and pre-season
+// cups for the same player, which would bury the numbers fans care about.
+const CLUB_COMPETITION = /(English Premier League|Champions League|Carabao Cup|FA Cup)$/
+// "2026-27 English Premier League" / "UEFA Champions League" -> "Premier League" / "Champions League", so the same
+// competition reads identically in the season table and the recent-games list.
+const cleanCompetition = (name: string) => name.replace(/^\d{4}(-\d{2})? /, '').replace(/^(English|UEFA) /, '')
+
+export function toPlayerDetail(overview: Json, clubTeamId = ARSENAL_ID): PlayerDetail {
+  const block = overview.statistics ?? {}
+  const names: string[] = block.names ?? []
+  const competitions: CompetitionLine[] = []
+  for (const split of block.splits ?? []) {
+    const name = String(split.displayName ?? '')
+    if (!CLUB_COMPETITION.test(name)) continue
+    const at = (stat: string) => num(split.stats?.[names.indexOf(stat)]) ?? 0
+    competitions.push({
+      name: cleanCompetition(name), starts: at('starts'), goals: at('totalGoals'), assists: at('goalAssists'),
+      yellow: at('yellowCards'), red: at('redCards'), shots: at('totalShots'),
+    })
+  }
+
+  const log = overview.gameLog ?? {}
+  const meta: Json = log.events ?? {}
+  const statBlock: Json = log.statistics?.[0] ?? {}
+  const cols: string[] = statBlock.names ?? []
+  const recent: RecentGame[] = []
+  for (const row of statBlock.events ?? []) {
+    const g = meta[row.eventId]
+    // The log mixes in national-team games; the club filter is the team the row belongs to.
+    if (!g || String(g.team?.id) !== clubTeamId) continue
+    const col = (stat: string) => num(row.stats?.[cols.indexOf(stat)]) ?? 0
+    const result = asResult(g.gameResult)
+    if (!result) continue
+    const app = String(row.stats?.[0] ?? '')
+    recent.push({
+      id: String(g.id), date: g.gameDate, opponent: g.opponent?.abbreviation ?? '', away: g.atVs === '@',
+      score: String(g.score ?? ''), result, competition: cleanCompetition(String(g.leagueName ?? '')),
+      role: app === 'Started' ? 'started' : app === 'Sub' ? 'sub' : 'unused',
+      goals: col('totalGoals'), assists: col('goalAssists'), yellow: col('yellowCards'), red: col('redCards'),
+    })
+  }
+  recent.sort((a, b) => b.date.localeCompare(a.date))
+  return { competitions, recent }
+}
+
+export async function fetchPlayerDetail(id: string, signal?: AbortSignal): Promise<PlayerDetail> {
+  const base = typeof window === 'undefined' ? 'https://site.web.api.espn.com/apis' : '/webapi'
+  return toPlayerDetail(await getJson(`${base}/common/v3/sports/soccer/eng.1/athletes/${encodeURIComponent(id)}/overview`, signal))
 }

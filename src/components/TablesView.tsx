@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ARSENAL_ID, TABLE_COMPETITIONS, fetchTables } from '../lib/espn'
 import { usePolled } from '../lib/usePolled'
 import type { Table } from '../lib/types'
+import { buildTitleRace } from '../lib/titleRace'
+import { TitleRaceCard } from './TitleRaceCard'
 import { Crest, ErrorNote, Skeleton, Tabs } from './ui'
 
 function TableCard({ table, showName }: { table: Table; showName: boolean }) {
@@ -74,10 +76,14 @@ export function TablesView() {
   const [slug, setSlug] = useState(TABLE_COMPETITIONS[0].slug)
   const { data, error, loading, refresh } = usePolled(`table:${slug}`, (s) => fetchTables(slug, s), () => 5 * 60_000)
 
+  // Only a single league table is a "title race": the Champions League league phase is not.
+  const race = useMemo(() => (slug === 'eng.1' && data?.length === 1 ? buildTitleRace(data[0].rows, ARSENAL_ID) : null), [slug, data])
+
   return (
     <div className="space-y-5">
       <Tabs value={slug} onChange={setSlug} items={TABLE_COMPETITIONS.map((c) => ({ id: c.slug, label: c.name }))} />
       {error && <ErrorNote message={error} onRetry={refresh} />}
+      {race && <TitleRaceCard race={race} />}
       {loading && !data ? (
         <Skeleton className="h-[560px]" />
       ) : (

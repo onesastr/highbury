@@ -1,6 +1,8 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { defineConfig, type Plugin } from 'vite'
+import { GET as availability } from './api/availability.ts'
 
 // The browser talks to same-origin /espn/*; Vite forwards to ESPN. This avoids depending on
 // an unofficial API's CORS policy, and gives us one place to add caching or swap providers.
@@ -32,8 +34,32 @@ const newsProxy = {
   '/feeds/arsenalinsider': feedProxy('https://www.arsenalinsider.com', '/feed/'),
 }
 
+// Squad data: ESPN's player endpoints live on a second host. NOT named /espn-web: Vite matches proxy keys by prefix, so '/espn' would swallow it.
+const squadProxy = {
+  '/webapi': {
+    target: 'https://site.web.api.espn.com',
+    changeOrigin: true,
+    rewrite: (path: string) => path.replace(/^\/webapi/, '/apis'),
+    headers: { 'user-agent': 'Highbury/0.1 (personal Arsenal fan app)' },
+  },
+}
+
+// /api/availability is a Vercel Function in production (api/availability.ts). Run the very same
+// handler under `dev` and `preview` so what we test locally is the code that ships.
+async function serveAvailability(_req: IncomingMessage, res: ServerResponse) {
+  const r = await availability()
+  res.statusCode = r.status
+  r.headers.forEach((value, key) => res.setHeader(key, value))
+  res.end(await r.text())
+}
+const availabilityApi = (): Plugin => ({
+  name: 'highbury-availability-api',
+  configureServer: (server) => void server.middlewares.use('/api/availability', serveAvailability),
+  configurePreviewServer: (server) => void server.middlewares.use('/api/availability', serveAvailability),
+})
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  server: { proxy: { ...espnProxy, ...newsProxy } },
-  preview: { proxy: { ...espnProxy, ...newsProxy } },
+  plugins: [react(), tailwindcss(), availabilityApi()],
+  server: { proxy: { ...espnProxy, ...newsProxy, ...squadProxy } },
+  preview: { proxy: { ...espnProxy, ...newsProxy, ...squadProxy } },
 })

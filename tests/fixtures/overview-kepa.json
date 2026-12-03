@@ -1,0 +1,358 @@
+{
+ "statistics": {
+  "labels": [
+   "STRT",
+   "FC",
+   "FA",
+   "YC",
+   "RC",
+   "G",
+   "A",
+   "SHOT",
+   "SOG",
+   "OFF",
+   "CS",
+   "SV",
+   "GA"
+  ],
+  "names": [
+   "starts",
+   "foulsCommitted",
+   "foulsSuffered",
+   "yellowCards",
+   "redCards",
+   "totalGoals",
+   "goalAssists",
+   "totalShots",
+   "shotsOnTarget",
+   "offsides",
+   "cleanSheet",
+   "saves",
+   "goalsConceded"
+  ],
+  "displayNames": [
+   "Starts",
+   "Fouls Committed",
+   "Fouls Suffered",
+   "Yellow Cards",
+   "Red Cards",
+   "Total Goals",
+   "Assists",
+   "Shots",
+   "Shots On Goal",
+   "Offsides",
+   "Clean Sheet",
+   "Saves",
+   "Goals Against"
+  ],
+  "filters": [
+   {
+    "name": "team",
+    "displayName": "Teams",
+    "options": [
+     {
+      "value": "359",
+      "displayValue": "Arsenal",
+      "menu": {
+       "name": "league",
+       "options": [
+        {
+         "value": "700",
+         "displayValue": "English Premier League",
+         "shortDisplayValue": "Premier League"
+        },
+        {
+         "value": "11108",
+         "displayValue": "Emirates Cup",
+         "shortDisplayValue": "Emirates Cup"
+        },
+        {
+         "value": "3920",
+         "displayValue": "English Carabao Cup",
+         "shortDisplayValue": "Carabao Cup"
+        },
+        {
+         "value": "5329",
+         "displayValue": "English FA Community Shield",
+         "shortDisplayValue": "Community Shield"
+        },
+        {
+         "value": "775",
+         "displayValue": "UEFA Champions League",
+         "shortDisplayValue": "UEFA Champions League"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "splits": [
+   {
+    "displayName": "2026-27 Champions League",
+    "teamId": "359",
+    "teamSlug": "eng.arsenal",
+    "leagueId": "775",
+    "leagueSlug": "uefa.champions",
+    "stats": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "3",
+     "1"
+    ]
+   },
+   {
+    "displayName": "2026 English FA Community Shield",
+    "teamId": "359",
+    "teamSlug": "eng.arsenal",
+    "leagueId": "5329",
+    "leagueSlug": "eng.charity",
+    "stats": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "displayName": "2026-27 English Premier League",
+    "teamId": "359",
+    "teamSlug": "eng.arsenal",
+    "leagueId": "700",
+    "leagueSlug": "eng.1",
+    "stats": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "displayName": "2026-27 Carabao Cup",
+    "teamId": "359",
+    "teamSlug": "eng.arsenal",
+    "leagueId": "3920",
+    "leagueSlug": "eng.league_cup",
+    "stats": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "2"
+    ]
+   },
+   {
+    "displayName": "2026 Emirates Cup",
+    "teamId": "359",
+    "teamSlug": "eng.arsenal",
+    "leagueId": "11108",
+    "leagueSlug": "friendly.emirates_cup",
+    "stats": [
+     "1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "2"
+    ]
+   }
+  ]
+ },
+ "gameLog": {
+  "displayName": "Last 5 Matches",
+  "statistics": [
+   {
+    "labels": [
+     "APP",
+     "CS",
+     "SV",
+     "GA",
+     "G",
+     "A",
+     "FC",
+     "FA",
+     "YC",
+     "RC"
+    ],
+    "names": [
+     "appearances",
+     "cleanSheet",
+     "saves",
+     "goalsConceded",
+     "totalGoals",
+     "goalAssists",
+     "foulsCommitted",
+     "foulsSuffered",
+     "yellowCards",
+     "redCards"
+    ],
+    "displayNames": [
+     "Appearances",
+     "Clean Sheet",
+     "Saves",
+     "Goals Against",
+     "Total Goals",
+     "Assists",
+     "Fouls Committed",
+     "Fouls Suffered",
+     "Yellow Cards",
+     "Red Cards"
+    ],
+    "events": [
+     {
+      "eventId": "401915295",
+      "stats": [
+       "Started",
+       "0",
+       "3",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "eventId": "401879232",
+      "stats": [
+       "Sub",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     },
+     {
+      "eventId": "401914268",
+      "stats": [
+       "Started",
+       "0",
+       "1",
+       "2",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     }
+    ]
+   }
+  ],
+  "events": {
+   "401914268": {
+    "id": "401914268",
+    "atVs": "@",
+    "gameDate": "2026-09-15T19:00:00.000+00:00",
+    "score": "4-2",
+    "homeTeamId": "373",
+    "awayTeamId": "359",
+    "homeTeamScore": "2",
+    "awayTeamScore": "4",
+    "gameResult": "W",
+    "opponent": {
+     "abbreviation": "IPS"
+    },
+    "leagueName": "English Carabao Cup",
+    "leagueAbbreviation": "Carabao Cup",
+    "leagueShortName": "Carabao Cup",
+    "team": {
+     "id": "359",
+     "abbreviation": "ARS"
+    }
+   },
+   "401915295": {
+    "id": "401915295",
+    "atVs": "vs",
+    "gameDate": "2026-11-24T20:00:00.000+00:00",
+    "score": "1-1",
+    "homeTeamId": "359",
+    "awayTeamId": "124",
+    "homeTeamScore": "1",
+    "awayTeamScore": "1",
+    "gameResult": "D",
+    "opponent": {
+     "abbreviation": "DOR"
+    },
+    "leagueName": "UEFA Champions League",
+    "leagueAbbreviation": "UEFA Champions League",
+    "leagueShortName": "UEFA Champions League",
+    "team": {
+     "id": "359",
+     "abbreviation": "ARS"
+    }
+   },
+   "401879232": {
+    "id": "401879232",
+    "atVs": "@",
+    "gameDate": "2026-11-21T17:30:00.000+00:00",
+    "score": "2-2",
+    "homeTeamId": "361",
+    "awayTeamId": "359",
+    "homeTeamScore": "2",
+    "awayTeamScore": "2",
+    "gameResult": "D",
+    "opponent": {
+     "abbreviation": "NEW"
+    },
+    "leagueName": "English Premier League",
+    "leagueAbbreviation": "Premier League",
+    "leagueShortName": "Premier League",
+    "team": {
+     "id": "359",
+     "abbreviation": "ARS"
+    }
+   }
+  }
+ }
+}

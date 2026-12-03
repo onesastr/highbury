@@ -1,0 +1,44 @@
+[
+ {
+  "teamId": "359",
+  "team": "Arsenal",
+  "rank": 1,
+  "played": 13,
+  "points": 30
+ },
+ {
+  "teamId": "382",
+  "team": "Manchester City",
+  "rank": 2,
+  "played": 13,
+  "points": 26
+ },
+ {
+  "teamId": "364",
+  "team": "Liverpool",
+  "rank": 3,
+  "played": 13,
+  "points": 25
+ },
+ {
+  "teamId": "331",
+  "team": "Brighton & Hove Albion",
+  "rank": 4,
+  "played": 13,
+  "points": 23
+ },
+ {
+  "teamId": "349",
+  "team": "AFC Bournemouth",
+  "rank": 5,
+  "played": 13,
+  "points": 22
+ },
+ {
+  "teamId": "337",
+  "team": "Brentford",
+  "rank": 6,
+  "played": 13,
+  "points": 21
+ }
+]
