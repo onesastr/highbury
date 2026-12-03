@@ -1,0 +1,950 @@
+{
+ "odds": [
+  {
+   "provider": {
+    "id": "100",
+    "name": "DraftKings",
+    "priority": 1
+   },
+   "details": "ARS +100",
+   "overUnder": 2.5,
+   "spread": 0.5,
+   "overOdds": -115.0,
+   "underOdds": -110.0,
+   "awayTeamOdds": {
+    "favorite": true,
+    "underdog": false,
+    "moneyLine": 100,
+    "spreadOdds": -110.0,
+    "team": {
+     "id": "359",
+     "location": "Arsenal",
+     "name": "Arsenal",
+     "abbreviation": "ARS",
+     "displayName": "Arsenal",
+     "shortDisplayName": "Arsenal",
+     "color": "e20520",
+     "isActive": true
+    },
+    "favoriteAtOpen": true
+   },
+   "homeTeamOdds": {
+    "favorite": false,
+    "underdog": true,
+    "moneyLine": 275,
+    "spreadOdds": -130.0,
+    "team": {
+     "id": "367",
+     "location": "Tottenham Hotspur",
+     "name": "Tottenham Hotspur",
+     "abbreviation": "TOT",
+     "displayName": "Tottenham Hotspur",
+     "shortDisplayName": "Spurs",
+     "color": "ffffff",
+     "isActive": true
+    },
+    "favoriteAtOpen": false
+   },
+   "drawOdds": {
+    "moneyLine": 250.0
+   },
+   "moneyline": {
+    "displayName": "Moneyline",
+    "shortDisplayName": "ML",
+    "home": {
+     "close": {
+      "odds": "+275"
+     },
+     "open": {
+      "odds": "+245"
+     }
+    },
+    "away": {
+     "close": {
+      "odds": "+100"
+     },
+     "open": {
+      "odds": "+105"
+     }
+    },
+    "draw": {
+     "close": {
+      "odds": "+250"
+     },
+     "open": {
+      "odds": "+260"
+     }
+    }
+   },
+   "pointSpread": {
+    "displayName": "Spread",
+    "shortDisplayName": "Spread",
+    "home": {
+     "close": {
+      "line": "+0.5",
+      "odds": "-130"
+     },
+     "open": {
+      "line": "+0.5",
+      "odds": "-135"
+     }
+    },
+    "away": {
+     "close": {
+      "line": "-0.5",
+      "odds": "-110"
+     },
+     "open": {
+      "line": "-0.5",
+      "odds": "-105"
+     }
+    }
+   },
+   "total": {
+    "displayName": "Total",
+    "shortDisplayName": "Total",
+    "over": {
+     "close": {
+      "line": "o2.5",
+      "odds": "-115"
+     },
+     "open": {
+      "line": "o2.5",
+      "odds": "-120"
+     }
+    },
+    "under": {
+     "close": {
+      "line": "u2.5",
+      "odds": "-110"
+     },
+     "open": {
+      "line": "u2.5",
+      "odds": "-110"
+     }
+    }
+   },
+   "header": {
+    "text": "Game Odds"
+   },
+   "footer": {
+    "disclaimer": "GAMBLING PROBLEM? CALL 1-800-GAMBLER or 1-800-MY-RESET, (800) 327-5050 or visit gamblinghelplinema.org (MA). Call 877-8-HOPENY/text HOPENY (467369) (NY). Call 888-789-7777/visit ccpg.org (CT), or visit www.mdgamblinghelp.org (MD), 1-800-981-0023 (PR). 21+ and present in most states. (18+ DC/KY/NH/PR/WY). Void in ONT. Eligibility restrictions apply. Terms: draftkings.com/sportsbook. On behalf of Boot Hill Casino (KS). Pass-thru of per wager tax may apply in IL."
+   }
+  },
+  {
+   "provider": {
+    "id": "2000",
+    "name": "Bet 365",
+    "priority": 0
+   },
+   "awayTeamOdds": {
+    "team": {
+     "id": "359",
+     "location": "Arsenal",
+     "name": "Arsenal",
+     "abbreviation": "ARS",
+     "displayName": "Arsenal",
+     "shortDisplayName": "Arsenal",
+     "color": "e20520",
+     "isActive": true
+    },
+    "odds": {
+     "summary": "19/20",
+     "value": 1.95,
+     "handicap": 0.0
+    }
+   },
+   "homeTeamOdds": {
+    "team": {
+     "id": "367",
+     "location": "Tottenham Hotspur",
+     "name": "Tottenham Hotspur",
+     "abbreviation": "TOT",
+     "displayName": "Tottenham Hotspur",
+     "shortDisplayName": "Spurs",
+     "color": "ffffff",
+     "isActive": true
+    },
+    "odds": {
+     "summary": "11/4",
+     "value": 3.75,
+     "handicap": 0.0
+    }
+   },
+   "drawOdds": {
+    "summary": "12/5",
+    "value": 3.4,
+    "handicap": 0.0
+   },
+   "bettingOdds": {
+    "homeTeam": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/eng.1/seasons/2026/teams/367?lang=en&region=us"
+    },
+    "awayTeam": {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/eng.1/seasons/2026/teams/359?lang=en&region=us"
+    },
+    "teamOdds": {
+     "preMatchFullTimeResultDraw": {
+      "oddId": "420820117",
+      "value": "12/5"
+     },
+     "preMatchFullTimeResultAway": {
+      "oddId": "420820118",
+      "value": "19/20"
+     },
+     "preMatchDoubleChanceDrawOrAway": {
+      "oddId": "425301027",
+      "value": "1/4"
+     },
+     "preMatchDoubleChanceHomeOrAway": {
+      "oddId": "425301041",
+      "value": "3/10"
+     },
+     "preMatchOverUnderHandicap": {
+      "oddId": "420820132",
+      "value": "2.5"
+     },
+     "preMatchFullTimeResultHome": {
+      "oddId": "420820113",
+      "value": "11/4"
+     },
+     "preMatchGoalLineUnder": {
+      "oddId": "420820134",
+      "value": "39/40"
+     },
+     "preMatchGoalLineOver": {
+      "oddId": "420820132",
+      "value": "7/8"
+     },
+     "preMatchDoubleChanceHomeOrDraw": {
+      "oddId": "425301047",
+      "value": "4/5"
+     }
+    },
+    "playerOdds": {
+     "preMatchFirstGoalScorer": [
+      {
+       "oddId": "425316129",
+       "value": "9/2",
+       "player": "Viktor Gyokeres"
+      },
+      {
+       "oddId": "425316034",
+       "value": "11/2",
+       "player": "Kai Havertz"
+      },
+      {
+       "oddId": "425316122",
+       "value": "17/2",
+       "player": "Dominic Solanke"
+      },
+      {
+       "oddId": "425316071",
+       "value": "9/1",
+       "player": "Christos Tzolis"
+      },
+      {
+       "oddId": "425316068",
+       "value": "9/1",
+       "player": "Noni Madueke"
+      },
+      {
+       "oddId": "425316053",
+       "value": "9/1",
+       "player": "Omar Marmoush"
+      },
+      {
+       "oddId": "425316082",
+       "value": "10/1",
+       "player": "Eberechi Eze"
+      },
+      {
+       "oddId": "425316030",
+       "value": "10/1",
+       "player": "Martin Odegaard"
+      },
+      {
+       "oddId": "425316112",
+       "value": "10/1",
+       "player": "Max Dowman"
+      },
+      {
+       "oddId": "425316044",
+       "value": "10/1",
+       "player": "Mikel Merino"
+      },
+      {
+       "oddId": "425316136",
+       "value": "11/1",
+       "player": "Ceadach O'Neill"
+      },
+      {
+       "oddId": "425316039",
+       "value": "11/1",
+       "player": "Dejan Kulusevski"
+      },
+      {
+       "oddId": "425316023",
+       "value": "12/1",
+       "player": "Bruno Guimaraes"
+      },
+      {
+       "oddId": "425315986",
+       "value": "12/1",
+       "player": "Mathys Tel"
+      },
+      {
+       "oddId": "425316132",
+       "value": "12/1",
+       "player": "Mohammed Kudus"
+      },
+      {
+       "oddId": "425316153",
+       "value": "12/1",
+       "player": "No Goalscorer"
+      },
+      {
+       "oddId": "425316149",
+       "value": "16/1",
+       "player": "James Maddison"
+      },
+      {
+       "oddId": "425316057",
+       "player": "Luca Williams"
+      },
+      {
+       "oddId": "425316042",
+       "value": "18/1",
+       "player": "Conor Gallagher"
+      },
+      {
+       "oddId": "425316093",
+       "value": "18/1",
+       "player": "Declan Rice"
+      },
+      {
+       "oddId": "425316020",
+       "value": "18/1",
+       "player": "Savio"
+      },
+      {
+       "oddId": "425316086",
+       "value": "22/1",
+       "player": "Gabriel Magalhaes"
+      },
+      {
+       "oddId": "600805689",
+       "value": "22/1",
+       "player": "Lucas Bergvall"
+      },
+      {
+       "oddId": "425316074",
+       "value": "22/1",
+       "player": "Martin Zubimendi"
+      },
+      {
+       "oddId": "425316101",
+       "value": "25/1",
+       "player": "Callum Olusesi"
+      },
+      {
+       "oddId": "425316007",
+       "value": "25/1",
+       "player": "Marli Salmon"
+      },
+      {
+       "oddId": "425316089",
+       "value": "25/1",
+       "player": "Mateus Fernandes"
+      },
+      {
+       "oddId": "425316097",
+       "value": "25/1",
+       "player": "Micky van de Ven"
+      },
+      {
+       "oddId": "425316125",
+       "value": "25/1",
+       "player": "Sandro Tonali"
+      },
+      {
+       "oddId": "425316016",
+       "value": "28/1",
+       "player": "Archie Gray"
+      },
+      {
+       "oddId": "425316105",
+       "value": "28/1",
+       "player": "Ben White"
+      },
+      {
+       "oddId": "425316144",
+       "value": "28/1",
+       "player": "Cristhian Mosquera"
+      },
+      {
+       "oddId": "425316115",
+       "value": "28/1",
+       "player": "Jurrien Timber"
+      },
+      {
+       "oddId": "425316048",
+       "player": "Myles Lewis"
+      },
+      {
+       "oddId": "425316078",
+       "value": "28/1",
+       "player": "Pedro Porro"
+      },
+      {
+       "oddId": "425316151",
+       "value": "28/1",
+       "player": "Piero Hincapie"
+      },
+      {
+       "oddId": "425315995",
+       "value": "28/1",
+       "player": "Riccardo Calafiori"
+      },
+      {
+       "oddId": "600805680",
+       "value": "28/1",
+       "player": "Rodrigo Bentancur"
+      },
+      {
+       "oddId": "425316013",
+       "value": "33/1",
+       "player": "William Saliba"
+      },
+      {
+       "oddId": "425316145",
+       "value": "40/1",
+       "player": "Destiny Udogie"
+      },
+      {
+       "oddId": "425316147",
+       "value": "40/1",
+       "player": "Ezri Konsa"
+      },
+      {
+       "oddId": "425316027",
+       "value": "40/1",
+       "player": "Jan Paul van Hecke"
+      },
+      {
+       "oddId": "425316064",
+       "value": "50/1",
+       "player": "Andrew Robertson"
+      },
+      {
+       "oddId": "425316119",
+       "value": "50/1",
+       "player": "Ben Davies"
+      },
+      {
+       "oddId": "425316108",
+       "value": "50/1",
+       "player": "Marcos Senesi"
+      },
+      {
+       "oddId": "425316060",
+       "value": "50/1",
+       "player": "Tosin Adarabioyo"
+      }
+     ],
+     "preMatchAnyTimeGoalScorer": [
+      {
+       "oddId": "425316337",
+       "value": "13/10",
+       "player": "Viktor Gyokeres"
+      },
+      {
+       "oddId": "425316410",
+       "value": "13/8",
+       "player": "Kai Havertz"
+      },
+      {
+       "oddId": "425316435",
+       "value": "11/4",
+       "player": "Christos Tzolis"
+      },
+      {
+       "oddId": "425316347",
+       "value": "11/4",
+       "player": "Dominic Solanke"
+      },
+      {
+       "oddId": "425316431",
+       "value": "11/4",
+       "player": "Noni Madueke"
+      },
+      {
+       "oddId": "425316446",
+       "value": "11/4",
+       "player": "Omar Marmoush"
+      },
+      {
+       "oddId": "425316450",
+       "value": "10/3",
+       "player": "Eberechi Eze"
+      },
+      {
+       "oddId": "425316393",
+       "value": "10/3",
+       "player": "Martin Odegaard"
+      },
+      {
+       "oddId": "425316470",
+       "value": "10/3",
+       "player": "Max Dowman"
+      },
+      {
+       "oddId": "425316403",
+       "value": "10/3",
+       "player": "Mikel Merino"
+      },
+      {
+       "oddId": "425316360",
+       "value": "7/2",
+       "player": "Ceadach O'Neill"
+      },
+      {
+       "oddId": "425316414",
+       "value": "7/2",
+       "player": "Dejan Kulusevski"
+      },
+      {
+       "oddId": "425316387",
+       "value": "4/1",
+       "player": "Bruno Guimaraes"
+      },
+      {
+       "oddId": "425316373",
+       "value": "4/1",
+       "player": "Mathys Tel"
+      },
+      {
+       "oddId": "425316340",
+       "value": "4/1",
+       "player": "Mohammed Kudus"
+      },
+      {
+       "oddId": "425316354",
+       "value": "11/2",
+       "player": "James Maddison"
+      },
+      {
+       "oddId": "425316447",
+       "player": "Luca Williams"
+      },
+      {
+       "oddId": "425316399",
+       "value": "6/1",
+       "player": "Conor Gallagher"
+      },
+      {
+       "oddId": "425316459",
+       "value": "6/1",
+       "player": "Declan Rice"
+      },
+      {
+       "oddId": "425316384",
+       "value": "6/1",
+       "player": "Savio"
+      },
+      {
+       "oddId": "425316464",
+       "value": "15/2",
+       "player": "Gabriel Magalhaes"
+      },
+      {
+       "oddId": "600805743",
+       "value": "15/2",
+       "player": "Lucas Bergvall"
+      },
+      {
+       "oddId": "425316438",
+       "value": "15/2",
+       "player": "Martin Zubimendi"
+      },
+      {
+       "oddId": "425316478",
+       "value": "17/2",
+       "player": "Callum Olusesi"
+      },
+      {
+       "oddId": "425316369",
+       "value": "17/2",
+       "player": "Marli Salmon"
+      },
+      {
+       "oddId": "425316455",
+       "value": "17/2",
+       "player": "Mateus Fernandes"
+      },
+      {
+       "oddId": "425316463",
+       "value": "17/2",
+       "player": "Micky van de Ven"
+      },
+      {
+       "oddId": "425316326",
+       "value": "17/2",
+       "player": "Sandro Tonali"
+      },
+      {
+       "oddId": "425316380",
+       "value": "10/1",
+       "player": "Archie Gray"
+      },
+      {
+       "oddId": "425316484",
+       "value": "10/1",
+       "player": "Ben White"
+      },
+      {
+       "oddId": "425316364",
+       "value": "10/1",
+       "player": "Cristhian Mosquera"
+      },
+      {
+       "oddId": "425316475",
+       "value": "10/1",
+       "player": "Jurrien Timber"
+      },
+      {
+       "oddId": "425316407",
+       "player": "Myles Lewis"
+      },
+      {
+       "oddId": "425316442",
+       "value": "10/1",
+       "player": "Pedro Porro"
+      },
+      {
+       "oddId": "425316357",
+       "value": "10/1",
+       "player": "Piero Hincapie"
+      },
+      {
+       "oddId": "425316376",
+       "value": "10/1",
+       "player": "Riccardo Calafiori"
+      },
+      {
+       "oddId": "600805730",
+       "value": "10/1",
+       "player": "Rodrigo Bentancur"
+      },
+      {
+       "oddId": "425316396",
+       "value": "11/1",
+       "player": "William Saliba"
+      },
+      {
+       "oddId": "425316350",
+       "value": "14/1",
+       "player": "Destiny Udogie"
+      },
+      {
+       "oddId": "425316352",
+       "value": "14/1",
+       "player": "Ezri Konsa"
+      },
+      {
+       "oddId": "425316389",
+       "value": "14/1",
+       "player": "Jan Paul van Hecke"
+      },
+      {
+       "oddId": "425316428",
+       "value": "18/1",
+       "player": "Andrew Robertson"
+      },
+      {
+       "oddId": "425316343",
+       "value": "18/1",
+       "player": "Ben Davies"
+      },
+      {
+       "oddId": "425316467",
+       "value": "18/1",
+       "player": "Marcos Senesi"
+      },
+      {
+       "oddId": "425316424",
+       "value": "18/1",
+       "player": "Tosin Adarabioyo"
+      }
+     ],
+     "preMatchLastGoalScorer": [
+      {
+       "oddId": "425316165",
+       "value": "9/2",
+       "player": "Viktor Gyokeres"
+      },
+      {
+       "oddId": "425316227",
+       "value": "11/2",
+       "player": "Kai Havertz"
+      },
+      {
+       "oddId": "425316159",
+       "value": "17/2",
+       "player": "Dominic Solanke"
+      },
+      {
+       "oddId": "425316251",
+       "value": "9/1",
+       "player": "Christos Tzolis"
+      },
+      {
+       "oddId": "425316278",
+       "value": "9/1",
+       "player": "Noni Madueke"
+      },
+      {
+       "oddId": "425316261",
+       "value": "9/1",
+       "player": "Omar Marmoush"
+      },
+      {
+       "oddId": "425316281",
+       "value": "10/1",
+       "player": "Eberechi Eze"
+      },
+      {
+       "oddId": "425316206",
+       "value": "10/1",
+       "player": "Martin Odegaard"
+      },
+      {
+       "oddId": "425316313",
+       "value": "10/1",
+       "player": "Max Dowman"
+      },
+      {
+       "oddId": "425316243",
+       "value": "10/1",
+       "player": "Mikel Merino"
+      },
+      {
+       "oddId": "425316172",
+       "value": "11/1",
+       "player": "Ceadach O'Neill"
+      },
+      {
+       "oddId": "425316232",
+       "value": "11/1",
+       "player": "Dejan Kulusevski"
+      },
+      {
+       "oddId": "425316221",
+       "value": "12/1",
+       "player": "Bruno Guimaraes"
+      },
+      {
+       "oddId": "425316189",
+       "value": "12/1",
+       "player": "Mathys Tel"
+      },
+      {
+       "oddId": "425316154",
+       "value": "12/1",
+       "player": "Mohammed Kudus"
+      },
+      {
+       "oddId": "425316320",
+       "value": "12/1",
+       "player": "No Goalscorer"
+      },
+      {
+       "oddId": "425316186",
+       "value": "16/1",
+       "player": "James Maddison"
+      },
+      {
+       "oddId": "425316265",
+       "player": "Luca Williams"
+      },
+      {
+       "oddId": "425316237",
+       "value": "18/1",
+       "player": "Conor Gallagher"
+      },
+      {
+       "oddId": "425316294",
+       "value": "18/1",
+       "player": "Declan Rice"
+      },
+      {
+       "oddId": "425316217",
+       "value": "18/1",
+       "player": "Savio"
+      },
+      {
+       "oddId": "425316285",
+       "value": "22/1",
+       "player": "Gabriel Magalhaes"
+      },
+      {
+       "oddId": "600806990",
+       "value": "22/1",
+       "player": "Lucas Bergvall"
+      },
+      {
+       "oddId": "425316255",
+       "value": "22/1",
+       "player": "Martin Zubimendi"
+      },
+      {
+       "oddId": "425316302",
+       "value": "25/1",
+       "player": "Callum Olusesi"
+      },
+      {
+       "oddId": "425316197",
+       "value": "25/1",
+       "player": "Marli Salmon"
+      },
+      {
+       "oddId": "425316289",
+       "value": "25/1",
+       "player": "Mateus Fernandes"
+      },
+      {
+       "oddId": "425316298",
+       "value": "25/1",
+       "player": "Micky van de Ven"
+      },
+      {
+       "oddId": "425316161",
+       "value": "25/1",
+       "player": "Sandro Tonali"
+      },
+      {
+       "oddId": "425316213",
+       "value": "28/1",
+       "player": "Archie Gray"
+      },
+      {
+       "oddId": "425316306",
+       "value": "28/1",
+       "player": "Ben White"
+      },
+      {
+       "oddId": "425316174",
+       "value": "28/1",
+       "player": "Cristhian Mosquera"
+      },
+      {
+       "oddId": "425316316",
+       "value": "28/1",
+       "player": "Jurrien Timber"
+      },
+      {
+       "oddId": "425316248",
+       "player": "Myles Lewis"
+      },
+      {
+       "oddId": "425316259",
+       "value": "28/1",
+       "player": "Pedro Porro"
+      },
+      {
+       "oddId": "425316169",
+       "value": "28/1",
+       "player": "Piero Hincapie"
+      },
+      {
+       "oddId": "425316193",
+       "value": "28/1",
+       "player": "Riccardo Calafiori"
+      },
+      {
+       "oddId": "600806996",
+       "value": "28/1",
+       "player": "Rodrigo Bentancur"
+      },
+      {
+       "oddId": "425316210",
+       "value": "33/1",
+       "player": "William Saliba"
+      },
+      {
+       "oddId": "425316178",
+       "value": "40/1",
+       "player": "Destiny Udogie"
+      },
+      {
+       "oddId": "425316182",
+       "value": "40/1",
+       "player": "Ezri Konsa"
+      },
+      {
+       "oddId": "425316202",
+       "value": "40/1",
+       "player": "Jan Paul van Hecke"
+      },
+      {
+       "oddId": "425316274",
+       "value": "50/1",
+       "player": "Andrew Robertson"
+      },
+      {
+       "oddId": "425316157",
+       "value": "50/1",
+       "player": "Ben Davies"
+      },
+      {
+       "oddId": "425316309",
+       "value": "50/1",
+       "player": "Marcos Senesi"
+      },
+      {
+       "oddId": "425316271",
+       "value": "50/1",
+       "player": "Tosin Adarabioyo"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "broadcasts": [
+  {
+   "type": {
+    "id": "1",
+    "shortName": "TV",
+    "longName": "Television",
+    "slug": "television"
+   },
+   "market": {},
+   "media": {
+    "callLetters": "NBC",
+    "name": "NBC",
+    "shortName": "NBC"
+   },
+   "lang": "en",
+   "region": "us",
+   "isNational": false
+  },
+  {
+   "type": {
+    "id": "1",
+    "shortName": "TV",
+    "longName": "Television",
+    "slug": "television"
+   },
+   "market": {},
+   "media": {
+    "callLetters": "Tele",
+    "name": "Telemundo",
+    "shortName": "Tele"
+   },
+   "lang": "en",
+   "region": "us",
+   "isNational": false
+  }
+ ]
+}

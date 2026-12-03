@@ -17,7 +17,8 @@
    "news_added": "2026-11-21T19:00:05.753960Z",
    "chance_of_playing_next_round": 100,
    "birth_date": "1995-09-15",
-   "web_name": "Raya"
+   "web_name": "Raya",
+   "code": 154561
   },
   {
    "team": 1,
@@ -26,7 +27,8 @@
    "news_added": "2026-10-21T20:30:09.540957Z",
    "chance_of_playing_next_round": 0,
    "birth_date": "2001-09-05",
-   "web_name": "Saka"
+   "web_name": "Saka",
+   "code": 223340
   },
   {
    "team": 1,
@@ -35,7 +37,8 @@
    "news_added": "2026-09-04T12:34:46.738449Z",
    "chance_of_playing_next_round": 0,
    "birth_date": "2001-06-18",
-   "web_name": "Martinelli"
+   "web_name": "Martinelli",
+   "code": 444145
   },
   {
    "team": 1,
@@ -44,7 +47,8 @@
    "news_added": "2026-11-16T19:00:05.154377Z",
    "chance_of_playing_next_round": 0,
    "birth_date": "1999-02-02",
-   "web_name": "Zubimendi"
+   "web_name": "Zubimendi",
+   "code": 481655
   },
   {
    "team": 1,
@@ -53,7 +57,8 @@
    "news_added": "2026-09-24T22:00:09.120308Z",
    "chance_of_playing_next_round": 100,
    "birth_date": "1999-06-11",
-   "web_name": "Havertz"
+   "web_name": "Havertz",
+   "code": 219847
   },
   {
    "team": 1,
@@ -62,7 +67,8 @@
    "news_added": "2026-09-04T14:00:08.328779Z",
    "chance_of_playing_next_round": 100,
    "birth_date": "1997-11-16",
-   "web_name": "Bruno G."
+   "web_name": "Bruno G.",
+   "code": 208706
   },
   {
    "team": 2,
@@ -71,7 +77,8 @@
    "news_added": "2026-01-01T00:00:00Z",
    "chance_of_playing_next_round": 0,
    "birth_date": "2001-09-05",
-   "web_name": "DecoySaka"
+   "web_name": "DecoySaka",
+   "code": 999999
   }
  ]
 }

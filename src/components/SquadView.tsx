@@ -3,9 +3,10 @@ import { fetchSquad } from '../lib/espn'
 import { leaderboard, type Metric } from '../lib/leaders'
 import { playerHref } from '../lib/route'
 import type { Availability, Player, Position } from '../lib/types'
-import { useAvailability } from '../lib/useAvailability'
+import { useSquadExtras } from '../lib/useSquadExtras'
 import { usePolled } from '../lib/usePolled'
 import { AvailabilityBadge } from './AvailabilityBadge'
+import { PlayerPhoto } from './PlayerPhoto'
 import { ErrorNote, Skeleton } from './ui'
 
 const REFRESH_MS = 10 * 60_000
@@ -75,18 +76,18 @@ function AvailabilityReport({ rows }: { rows: { player: Player; availability: Av
   )
 }
 
-function SquadRow({ player, availability }: { player: Player; availability?: Availability }) {
+function SquadRow({ player, availability, photoCode }: { player: Player; availability?: Availability; photoCode?: number }) {
   const s = player.stats
   const keeper = player.position === 'GK'
   return (
     <li>
       <a href={playerHref(player.id)} className="flex items-center gap-3 px-4 py-2.5 hover:bg-card-hi">
-        <span className="tnum w-6 text-center text-sm font-bold text-dim">{player.jersey || '–'}</span>
+        <PlayerPhoto code={photoCode} jersey={player.jersey} name={player.name} size="sm" />
         <span className="min-w-0 flex-1">
           <span className={`block truncate text-sm ${s && s.apps > 0 ? 'font-semibold' : 'text-ink/70'}`}>{player.name}</span>
           <span className="mt-0.5 flex items-center gap-2 text-xs text-dim">
             {availability && <AvailabilityBadge availability={availability} />}
-            <span className="truncate">{[player.age ? `${player.age}` : '', player.nationality].filter(Boolean).join(' · ')}</span>
+            <span className="truncate">{[player.jersey ? `#${player.jersey}` : '', player.age ? `${player.age}` : '', player.nationality].filter(Boolean).join(' · ')}</span>
           </span>
         </span>
         {s ? (
@@ -114,7 +115,7 @@ function Stat({ label, value }: { label: string; value: number }) {
 
 export function SquadView() {
   const { data, error, loading, refresh } = usePolled('squad', fetchSquad, () => REFRESH_MS)
-  const { byPlayer, failed: availabilityFailed, reason } = useAvailability(data)
+  const { availability: byPlayer, photoCodes, failed: extrasFailed, reason } = useSquadExtras(data)
 
   const report = useMemo(
     () => (data ?? []).flatMap((p) => { const a = byPlayer.get(p.id); return a ? [{ player: p, availability: a }] : [] }),
@@ -133,9 +134,9 @@ export function SquadView() {
   return (
     <div className="space-y-5">
       {error && <ErrorNote message={error} onRetry={refresh} />}
-      {availabilityFailed && (
+      {extrasFailed && (
         <p className="rounded-xl border border-line bg-card px-4 py-3 text-xs text-dim">
-          Injury news is unavailable right now{reason ? ` (${reason})` : ''}, so availability is not shown.
+          Injury news and photos are unavailable right now{reason ? ` (${reason})` : ''}.
         </p>
       )}
       <AvailabilityReport rows={report} />
@@ -155,7 +156,7 @@ export function SquadView() {
           <section key={position} className="overflow-hidden rounded-2xl border border-line bg-card">
             <h2 className="border-b border-line px-4 py-3 text-xs font-semibold uppercase tracking-wide text-dim">{title}</h2>
             <ul className="divide-y divide-line/60">
-              {group.map((p) => <SquadRow key={p.id} player={p} availability={byPlayer.get(p.id)} />)}
+              {group.map((p) => <SquadRow key={p.id} player={p} availability={byPlayer.get(p.id)} photoCode={photoCodes.get(p.id)} />)}
             </ul>
           </section>
         )

@@ -1,7 +1,8 @@
 // Vercel Function: GET /api/availability
 //
 // Fetches the Fantasy Premier League feed (~1.8MB, every player in the league) on the server and
-// returns only Arsenal's injured/doubtful/suspended players (a few KB). The phone never downloads
+// returns only what we need for Arsenal: who is injured/doubtful/suspended, plus each player's photo
+// code (FPL's player code is the key to the Premier League's headshot images). The phone never downloads
 // the big file, Vercel's CDN caches the answer for everyone, and when FPL misbehaves we can say WHY
 // instead of the browser guessing from an opaque proxy failure.
 //
@@ -26,6 +27,11 @@ export interface AvailabilityRow {
   news: string
   chance: number | null
   addedAt: string
+}
+
+export interface PhotoRow {
+  dob: string // yyyy-mm-dd: the same join key as availability
+  code: number // FPL player code; the image address is built from it on the client
 }
 
 export type AvailabilityError =
@@ -63,6 +69,18 @@ export function toAvailability(bootstrap: Json): AvailabilityRow[] {
   return rows
 }
 
+/** Every Arsenal player FPL knows, available or not, so the squad page can show faces for the whole squad. */
+export function toPhotos(bootstrap: Json): PhotoRow[] {
+  const team = (bootstrap?.teams ?? []).find((t: Json) => t.name === TEAM_NAME)
+  if (!team || !Array.isArray(bootstrap?.elements)) throw new Error('no-team')
+  const rows: PhotoRow[] = []
+  for (const p of bootstrap.elements) {
+    const dob = String(p.birth_date ?? '')
+    if (p.team === team.id && dob && Number.isInteger(p.code) && p.code > 0) rows.push({ dob, code: p.code })
+  }
+  return rows
+}
+
 const reply = (body: unknown, status: number, cache: string) =>
   new Response(JSON.stringify(body), {
     status,
@@ -91,7 +109,7 @@ export async function GET(): Promise<Response> {
   }
 
   try {
-    return reply({ players: toAvailability(json), fetchedAt: new Date().toISOString() }, 200, CACHE_OK)
+    return reply({ players: toAvailability(json), photos: toPhotos(json), fetchedAt: new Date().toISOString() }, 200, CACHE_OK)
   } catch {
     return fail({ error: 'no-team' })
   }

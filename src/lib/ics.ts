@@ -90,6 +90,8 @@ export function matchEvent(match: Match, competition: string): CalendarEvent {
     allDay: !confirmed,
     durationMin: MATCH_MINUTES,
     location: match.venue,
-    description: confirmed ? competition : `${competition}. Kickoff time to be confirmed.`,
+    description: [competition, match.broadcasts?.length ? `US TV: ${match.broadcasts.map((b) => b.name).join(', ')}` : '', confirmed ? '' : 'Kickoff time to be confirmed']
+      .filter(Boolean)
+      .join('. '),
   }
 }

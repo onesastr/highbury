@@ -1,5 +1,7 @@
-import type { FormGame, FormResult, H2HGame, Match, PreviewData } from '../lib/types'
+import type { FormGame, FormResult, H2HGame, Match, MatchOdds, PreviewData } from '../lib/types'
 import { fmtDayMonth, fmtMonthYear } from '../lib/format'
+import { OddsCard } from './OddsCard'
+import { WhereToWatch } from './WhereToWatch'
 
 const RESULT_STYLE: Record<FormResult, string> = {
   W: 'bg-emerald-500/20 text-emerald-400',
@@ -56,9 +58,10 @@ function Meeting({ game }: { game: H2HGame }) {
   )
 }
 
-export function MatchPreview({ preview, match }: { preview: PreviewData; match: Match }) {
+export function MatchPreview({ preview, match, odds }: { preview: PreviewData; match: Match; odds: MatchOdds | null }) {
   const { homeForm, awayForm, meetings } = preview
-  if (homeForm.length + awayForm.length + meetings.length === 0) {
+  const showWatch = match.state !== 'post'
+  if (homeForm.length + awayForm.length + meetings.length === 0 && !odds && !showWatch) {
     return (
       <p className="rounded-xl border border-line bg-card px-4 py-8 text-center text-sm text-dim">
         No form or head-to-head data for this fixture.
@@ -72,6 +75,7 @@ export function MatchPreview({ preview, match }: { preview: PreviewData; match: 
 
   return (
     <div className="space-y-5">
+      <WhereToWatch broadcasts={match.broadcasts} state={match.state} />
       <section className="space-y-5 rounded-2xl border border-line bg-card p-4">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-dim">Form · last 5 before this match</h2>
         <FormRow team={match.home.short} games={homeForm} />
@@ -93,6 +97,8 @@ export function MatchPreview({ preview, match }: { preview: PreviewData; match: 
           </ul>
         </section>
       )}
+
+      {odds && <OddsCard odds={odds} match={match} />}
     </div>
   )
 }

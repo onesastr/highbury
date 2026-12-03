@@ -26,7 +26,14 @@ export function MatchCard({ match }: { match: Match }) {
     >
       <div className="mb-2 flex items-center justify-between text-xs text-dim">
         <span>{competitionShort(match.league)} · {fmtDay(match.date)}</span>
-        {live ? <LiveBadge text={match.statusText} /> : <span>{played ? match.statusText : fmtTime(match.date)}</span>}
+        {live ? (
+          <LiveBadge text={match.statusText} />
+        ) : (
+          <span className="text-right">
+            {played ? match.statusText : fmtTime(match.date)}
+            {!played && match.broadcasts && <span className="font-semibold text-gold"> · {match.broadcasts.map((b) => b.name).join(', ')}</span>}
+          </span>
+        )}
       </div>
       <div className="flex items-center gap-3">
         <Team side={match.home} align="left" />

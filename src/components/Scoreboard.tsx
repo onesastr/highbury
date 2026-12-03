@@ -59,6 +59,11 @@ export function Scoreboard({ match, eyebrow, clock }: { match: Match; eyebrow?: 
         {fmtLong(match.date)}
         {match.venue ? ` · ${match.venue}` : ''}
       </div>
+      {match.state === 'pre' && match.broadcasts && (
+        <div className="mt-1 text-center text-xs font-semibold text-gold sm:text-sm">
+          On {match.broadcasts.map((b) => b.name).join(' · ')}
+        </div>
+      )}
     </section>
   )
 }
