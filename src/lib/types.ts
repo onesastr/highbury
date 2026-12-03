@@ -130,3 +130,91 @@ export interface Competition {
   short: string
   name: string
 }
+
+export type Position = 'GK' | 'DEF' | 'MID' | 'FWD'
+
+/** Premier League season totals (ESPN's roster endpoint only reports the league). */
+export interface PlayerStats {
+  apps: number
+  goals: number
+  assists: number
+  yellow: number
+  red: number
+  shots: number
+  shotsOnTarget: number
+  saves: number // goalkeepers only; 0 otherwise
+  conceded: number // goalkeepers only; 0 otherwise
+}
+
+export interface Player {
+  id: string
+  name: string
+  jersey: string // "" when ESPN has none
+  position: Position
+  age: number | null
+  dob: string // yyyy-mm-dd, the join key to availability data
+  nationality: string
+  flag?: string
+  stats: PlayerStats | null // null = no league record at all (academy call-ups)
+}
+
+export type AvailabilityStatus = 'injured' | 'doubtful' | 'suspended' | 'unavailable'
+
+export interface Availability {
+  status: AvailabilityStatus
+  news: string // e.g. "Thigh injury - Expected back 20 Dec"
+  chance: number | null // % chance of playing next round, when the provider says
+  addedAt: string // ISO, when the news was posted
+}
+
+export interface CompetitionLine {
+  name: string // "Premier League", "Champions League", ...
+  starts: number
+  goals: number
+  assists: number
+  yellow: number
+  red: number
+  shots: number
+}
+
+export interface RecentGame {
+  id: string
+  date: string // ISO
+  opponent: string
+  away: boolean
+  score: string // goals for-against from the club's side, e.g. "2-1" is a win whether home or away
+  result: FormResult
+  competition: string
+  role: 'started' | 'sub' | 'unused'
+  goals: number
+  assists: number
+  yellow: number
+  red: number
+}
+
+export interface PlayerDetail {
+  competitions: CompetitionLine[]
+  recent: RecentGame[] // newest first, club games only
+}
+
+export interface TitleRival {
+  teamId: string
+  team: string
+  logo: string
+  rank: number
+  played: number
+  points: number
+  behind: number // Arsenal points minus theirs: positive = Arsenal ahead
+  gamesInHand: number // their games left minus Arsenal's: positive = they have more to play
+  maxPoints: number
+}
+
+export interface TitleRace {
+  rank: number
+  points: number
+  played: number
+  remaining: number
+  maxPoints: number
+  totalGames: number
+  rivals: TitleRival[] // the two best-placed other clubs
+}

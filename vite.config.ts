@@ -32,8 +32,25 @@ const newsProxy = {
   '/feeds/arsenalinsider': feedProxy('https://www.arsenalinsider.com', '/feed/'),
 }
 
+// Squad data: ESPN's player endpoints live on a second host, and availability comes from the Fantasy
+// Premier League API. NOT named /espn-web: Vite matches proxy keys by prefix, so '/espn' would swallow it.
+const squadProxy = {
+  '/webapi': {
+    target: 'https://site.web.api.espn.com',
+    changeOrigin: true,
+    rewrite: (path: string) => path.replace(/^\/webapi/, '/apis'),
+    headers: { 'user-agent': 'Highbury/0.1 (personal Arsenal fan app)' },
+  },
+  '/fpl': {
+    target: 'https://fantasy.premierleague.com',
+    changeOrigin: true,
+    rewrite: (path: string) => path.replace(/^\/fpl/, '/api'),
+    headers: { 'user-agent': 'Highbury/0.1 (personal Arsenal fan app)' },
+  },
+}
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: { proxy: { ...espnProxy, ...newsProxy } },
-  preview: { proxy: { ...espnProxy, ...newsProxy } },
+  server: { proxy: { ...espnProxy, ...newsProxy, ...squadProxy } },
+  preview: { proxy: { ...espnProxy, ...newsProxy, ...squadProxy } },
 })

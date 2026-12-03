@@ -4,16 +4,21 @@ export type Route =
   | { page: 'matches' }
   | { page: 'tables' }
   | { page: 'news' }
+  | { page: 'squad' }
+  | { page: 'player'; id: string }
   | { page: 'match'; league: string; id: string }
 
 export function parseHash(hash: string): Route {
   const [, page, league, id] = hash.replace(/^#/, '').split('/')
   if (page === 'tables') return { page: 'tables' }
   if (page === 'news') return { page: 'news' }
+  if (page === 'squad') return { page: 'squad' }
+  if (page === 'player' && league) return { page: 'player', id: league } // 2nd segment is the id here
   if (page === 'match' && league && id) return { page: 'match', league, id }
   return { page: 'matches' }
 }
 
+export const playerHref = (id: string) => `#/player/${id}`
 export const matchHref = (league: string, id: string) => `#/match/${league}/${id}`
 
 export function useRoute(): Route {
