@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { defineConfig, type Plugin } from 'vite'
 import { GET as availability } from './api/availability.ts'
+import { GET as matchlog } from './api/matchlog.ts'
 
 // The browser talks to same-origin /espn/*; Vite forwards to ESPN. This avoids depending on
 // an unofficial API's CORS policy, and gives us one place to add caching or swap providers.
@@ -44,22 +45,26 @@ const squadProxy = {
   },
 }
 
-// /api/availability is a Vercel Function in production (api/availability.ts). Run the very same
-// handler under `dev` and `preview` so what we test locally is the code that ships.
-async function serveAvailability(_req: IncomingMessage, res: ServerResponse) {
-  const r = await availability()
+// The /api/* handlers are Vercel Functions in production (api/*.ts). Run the very same handlers under
+// `dev` and `preview` so what we test locally is the code that ships.
+const apiRoutes: Record<string, () => Promise<Response>> = {
+  '/api/availability': availability,
+  '/api/matchlog': matchlog,
+}
+const serve = (handler: () => Promise<Response>) => async (_req: IncomingMessage, res: ServerResponse) => {
+  const r = await handler()
   res.statusCode = r.status
   r.headers.forEach((value, key) => res.setHeader(key, value))
   res.end(await r.text())
 }
-const availabilityApi = (): Plugin => ({
-  name: 'highbury-availability-api',
-  configureServer: (server) => void server.middlewares.use('/api/availability', serveAvailability),
-  configurePreviewServer: (server) => void server.middlewares.use('/api/availability', serveAvailability),
+const localApi = (): Plugin => ({
+  name: 'highbury-local-api',
+  configureServer: (server) => void Object.entries(apiRoutes).forEach(([path, h]) => server.middlewares.use(path, serve(h))),
+  configurePreviewServer: (server) => void Object.entries(apiRoutes).forEach(([path, h]) => server.middlewares.use(path, serve(h))),
 })
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), availabilityApi()],
+  plugins: [react(), tailwindcss(), localApi()],
   server: { proxy: { ...espnProxy, ...newsProxy, ...squadProxy } },
   preview: { proxy: { ...espnProxy, ...newsProxy, ...squadProxy } },
 })

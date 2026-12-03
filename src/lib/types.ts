@@ -19,6 +19,12 @@ export interface Match {
   away: Side
   venue?: string
   timeValid?: boolean // false = ESPN has a placeholder kickoff time (TBC); undefined means confirmed
+  broadcasts?: Broadcast[] // US listings only; absent until the broadcasters announce them
+}
+
+export interface Broadcast {
+  name: string // "NBC", "Telemundo", "Paramount+"
+  stream: boolean // true for streaming-only listings
 }
 
 export interface Play {
@@ -100,6 +106,7 @@ export interface MatchDetail {
   stats: StatRow[]
   lineups: Lineup[]
   preview: PreviewData
+  odds: MatchOdds | null
 }
 
 export interface TableRow {
@@ -217,4 +224,54 @@ export interface TitleRace {
   maxPoints: number
   totalGames: number
   rivals: TitleRival[] // the two best-placed other clubs
+}
+
+// ---------- odds ----------
+
+/** One bookmaker's three-way market, shown exactly as that bookmaker prices it. */
+export interface OddsLine {
+  provider: string
+  home: string // "+275" (American) or "11/4" (fractional): the provider's own format
+  draw: string
+  away: string
+}
+
+export interface MatchOdds {
+  lines: OddsLine[]
+  /** Implied chances with the bookmaker's margin removed, summing to 100. */
+  chances: { home: number; draw: number; away: number }
+  total?: { line: number; over: string; under: string; provider: string }
+}
+
+// ---------- full match log ----------
+
+export type LogRole = 'started' | 'sub' | 'unused' | 'out'
+
+/** One finished Arsenal match, from Arsenal's side. */
+export interface LogMatch {
+  id: string
+  league: string // ESPN slug, needed to link to the match page
+  competition: string // "Premier League"
+  date: string // ISO
+  opponent: string // short code
+  away: boolean
+  score: string // goals for-against from Arsenal's side
+  result: FormResult
+}
+
+export interface LogEntry {
+  role: Exclude<LogRole, 'out'>
+  goals: number
+  assists: number
+  shots: number
+  yellow: number
+  red: number
+  saves: number
+  conceded: number
+}
+
+export interface MatchLog {
+  matches: LogMatch[] // newest first
+  byPlayer: Map<string, Map<string, LogEntry>> // playerId -> matchId -> entry (absent = not in the matchday squad)
+  failed: number // matches the server could not read
 }

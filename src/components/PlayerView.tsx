@@ -2,9 +2,12 @@ import { useCallback } from 'react'
 import { fetchPlayerDetail, fetchSquad } from '../lib/espn'
 import { fmtDayMonth } from '../lib/format'
 import type { FormResult, Player, PlayerDetail } from '../lib/types'
-import { useAvailability } from '../lib/useAvailability'
+import { fetchMatchLog } from '../lib/matchLog'
+import { useSquadExtras } from '../lib/useSquadExtras'
 import { usePolled } from '../lib/usePolled'
 import { AvailabilityBadge } from './AvailabilityBadge'
+import { MatchLogList } from './MatchLogList'
+import { PlayerPhoto } from './PlayerPhoto'
 import { ErrorNote, Skeleton } from './ui'
 
 const POSITION_NAME = { GK: 'Goalkeeper', DEF: 'Defender', MID: 'Midfielder', FWD: 'Forward' } as const
@@ -14,6 +17,7 @@ const RESULT_STYLE: Record<FormResult, string> = {
   L: 'bg-rose-500/20 text-rose-400',
 }
 const ROLE_LABEL = { started: 'Started', sub: 'Sub', unused: 'Unused sub' } as const
+const REFRESH_MS = 10 * 60_000
 
 function Tile({ label, value }: { label: string; value: number }) {
   return (
@@ -104,10 +108,11 @@ export function PlayerView({ id }: { id: string }) {
   const squad = usePolled('squad', fetchSquad, () => 10 * 60_000)
   const detailFetch = useCallback((signal: AbortSignal) => fetchPlayerDetail(id, signal), [id])
   const detail = usePolled(`player:${id}`, detailFetch, () => 10 * 60_000)
-  const { byPlayer } = useAvailability(squad.data)
+  const { availability: injuries, photoCodes } = useSquadExtras(squad.data)
+  const log = usePolled('matchlog', fetchMatchLog, () => REFRESH_MS)
 
   const player = squad.data?.find((p) => p.id === id)
-  const availability = player ? byPlayer.get(player.id) : undefined
+  const availability = player ? injuries.get(player.id) : undefined
 
   return (
     <div className="space-y-5">
@@ -122,13 +127,11 @@ export function PlayerView({ id }: { id: string }) {
         <>
           <section className="space-y-4 rounded-2xl border border-line bg-card p-5">
             <div className="flex items-center gap-4">
-              <span className="tnum flex size-16 shrink-0 items-center justify-center rounded-2xl bg-gun/15 font-display text-3xl font-extrabold text-gun">
-                {player.jersey || '–'}
-              </span>
+              <PlayerPhoto code={photoCodes.get(player.id)} jersey={player.jersey} name={player.name} size="lg" />
               <div className="min-w-0">
                 <h1 className="font-display text-2xl font-extrabold leading-tight tracking-tight">{player.name}</h1>
                 <p className="text-sm text-dim">
-                  {[POSITION_NAME[player.position], player.age ? `${player.age} years` : '', player.nationality].filter(Boolean).join(' · ')}
+                  {[POSITION_NAME[player.position], player.jersey ? `#${player.jersey}` : '', player.age ? `${player.age} years` : '', player.nationality].filter(Boolean).join(' · ')}
                 </p>
               </div>
             </div>
@@ -148,10 +151,20 @@ export function PlayerView({ id }: { id: string }) {
           </section>
 
           {detail.error && !detail.data && <ErrorNote message="Could not load this player's detailed stats." onRetry={detail.refresh} />}
-          {detail.loading && !detail.data ? <Skeleton className="h-40" /> : detail.data && (
+          {detail.loading && !detail.data ? <Skeleton className="h-40" /> : detail.data && <Competitions detail={detail.data} />}
+
+          {/* The full log is the real thing and independent of the player feed above. The 5-game list is its fallback. */}
+          {log.data ? (
+            <MatchLogList log={log.data} player={player} />
+          ) : log.loading ? (
+            <Skeleton className="h-64" />
+          ) : (
             <>
-              <Competitions detail={detail.data} />
-              <RecentGames detail={detail.data} />
+              <p className="rounded-xl border border-line bg-card px-4 py-3 text-xs text-dim">
+                The full match log is unavailable right now{log.error ? ` (${log.error})` : ''}.
+                {detail.data ? ' Showing the latest games instead.' : ''}
+              </p>
+              {detail.data && <RecentGames detail={detail.data} />}
             </>
           )}
         </>

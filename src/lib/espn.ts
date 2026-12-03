@@ -1,7 +1,7 @@
 // The ONLY file that knows ESPN's JSON shape. If ESPN changes (it's an unofficial API),
 // or we swap providers, the damage stays in here.
 import type {
-  ClockAnchor, Competition, CompetitionLine, FormGame, FormResult, H2HGame, Lineup, Match, MatchDetail, MatchState, Play, Player, PlayerDetail, PlayerStats, Position, PreviewData, RecentGame, Side, StatRow, Table, TableRow,
+  ClockAnchor, Broadcast, Competition, CompetitionLine, FormGame, FormResult, H2HGame, Lineup, Match, MatchDetail, MatchOdds, MatchState, OddsLine, Play, Player, PlayerDetail, PlayerStats, Position, PreviewData, RecentGame, Side, StatRow, Table, TableRow,
 } from './types'
 
 export const ARSENAL_ID = '359'
@@ -57,6 +57,23 @@ function toSide(c: Json): Side {
   }
 }
 
+// ESPN abbreviates some outlets in the schedule feed ("Tele"); the summary feed spells them out.
+const OUTLET_NAMES: Record<string, string> = { Tele: 'Telemundo' }
+
+/** US listings, deduped, TV first. Empty until the broadcasters have been announced. */
+export function toBroadcasts(raw: Json): Broadcast[] {
+  const seen = new Set<string>()
+  const out: Broadcast[] = []
+  for (const b of Array.isArray(raw) ? raw : []) {
+    const short: string = b?.media?.shortName ?? ''
+    const name = String(b?.media?.name ?? OUTLET_NAMES[short] ?? short).trim()
+    if (!name || seen.has(name)) continue
+    seen.add(name)
+    out.push({ name, stream: b.type?.shortName === 'STREAMING' || b.type?.slug === 'streaming' })
+  }
+  return out.sort((a, b) => Number(a.stream) - Number(b.stream))
+}
+
 function toMatch(event: Json, league: string, statusOverride?: Json): Match {
   const comp = event.competitions?.[0] ?? event
   const status = statusOverride ?? comp.status ?? event.status
@@ -72,6 +89,7 @@ function toMatch(event: Json, league: string, statusOverride?: Json): Match {
     away: toSide(away),
     venue: comp.venue?.fullName ?? event.venue?.fullName,
     timeValid: comp.timeValid === false || event.timeValid === false ? false : undefined,
+    broadcasts: toBroadcasts(comp.broadcasts).length ? toBroadcasts(comp.broadcasts) : undefined,
   }
 }
 
@@ -285,9 +303,13 @@ export async function fetchMatchDetail(league: string, id: string, signal?: Abor
   const header = s.header
   if (!header?.competitions?.[0]) throw new Error('Match not found')
   const match = toMatch({ id, competitions: header.competitions, venue: s.gameInfo?.venue }, league)
+  // The summary feed spells outlets out and is the fuller list; the header copy is the fallback.
+  const broadcasts = toBroadcasts(s.broadcasts?.length ? s.broadcasts : header.competitions[0].broadcasts)
+  if (broadcasts.length) match.broadcasts = broadcasts
   return {
     match, clock: buildClock(s), plays: toPlays(s), stats: toStats(s), lineups: toLineups(s),
     preview: toPreview(s, match.home.id, match.away.id),
+    odds: match.state === 'pre' ? toOdds(s) : null,
   }
 }
 
@@ -446,4 +468,54 @@ export function toPlayerDetail(overview: Json, clubTeamId = ARSENAL_ID): PlayerD
 export async function fetchPlayerDetail(id: string, signal?: AbortSignal): Promise<PlayerDetail> {
   const base = typeof window === 'undefined' ? 'https://site.web.api.espn.com/apis' : '/webapi'
   return toPlayerDetail(await getJson(`${base}/common/v3/sports/soccer/eng.1/athletes/${encodeURIComponent(id)}/overview`, signal))
+}
+
+// ---------- odds ----------
+
+const americanToProbability = (ml: number) => (ml > 0 ? 100 / (ml + 100) : -ml / (-ml + 100))
+const fmtAmerican = (ml: number) => (ml > 0 ? `+${ml}` : String(ml))
+
+/**
+ * Three-way (home / draw / away) prices as each bookmaker displays them, plus implied chances.
+ * A bookmaker's prices add up to MORE than 100% (that surplus is its margin), so the chances are
+ * rescaled to 100. Anything incomplete is skipped: a missing leg would make every chance wrong.
+ * We only ever read prices. ESPN also ships affiliate bet-slip links; those are deliberately ignored.
+ */
+export function toOdds(summary: Json): MatchOdds | null {
+  const lines: OddsLine[] = []
+  let probs: [number, number, number] | null = null
+  let total: MatchOdds['total']
+
+  for (const o of Array.isArray(summary.odds) ? summary.odds : []) {
+    const provider = String(o.provider?.name ?? '')
+    const h = o.homeTeamOdds
+    const a = o.awayTeamOdds
+    const d = o.drawOdds
+    if (!provider) continue
+
+    // American-style feed (moneyLine numbers)
+    if ([h?.moneyLine, d?.moneyLine, a?.moneyLine].every((v) => typeof v === 'number')) {
+      lines.push({ provider, home: fmtAmerican(h.moneyLine), draw: fmtAmerican(d.moneyLine), away: fmtAmerican(a.moneyLine) })
+      probs ??= [americanToProbability(h.moneyLine), americanToProbability(d.moneyLine), americanToProbability(a.moneyLine)]
+      if (!total && typeof o.overUnder === 'number' && typeof o.overOdds === 'number' && typeof o.underOdds === 'number') {
+        total = { line: o.overUnder, over: fmtAmerican(o.overOdds), under: fmtAmerican(o.underOdds), provider }
+      }
+      continue
+    }
+    // Fractional/decimal feed ({ summary: "11/4", value: 3.75 }). Quirk (probed): home and away carry
+    // the price under `.odds`, but the draw carries it directly on `drawOdds`.
+    const legs = [h?.odds, d?.odds ?? d, a?.odds]
+    if (legs.every((l) => typeof l?.summary === 'string' && typeof l?.value === 'number' && l.value > 1)) {
+      lines.push({ provider, home: legs[0].summary, draw: legs[1].summary, away: legs[2].summary })
+      probs ??= [1 / legs[0].value, 1 / legs[1].value, 1 / legs[2].value]
+    }
+  }
+
+  if (!probs || lines.length === 0) return null
+  const sum = probs[0] + probs[1] + probs[2]
+  const pct = (p: number) => Math.round((p / sum) * 100)
+  const home = pct(probs[0])
+  const away = pct(probs[2])
+  // Rounding three numbers can total 99 or 101; park the difference on the draw, the least-watched leg.
+  return { lines, chances: { home, away, draw: 100 - home - away }, total }
 }

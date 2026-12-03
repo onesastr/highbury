@@ -1,0 +1,69 @@
+[
+ {
+  "lg": "eng.1",
+  "shortName": "ARS @ TOT",
+  "broadcasts": [
+   {
+    "type": {
+     "id": "1",
+     "shortName": "TV"
+    },
+    "media": {
+     "shortName": "NBC"
+    },
+    "lang": "en",
+    "region": "us"
+   },
+   {
+    "type": {
+     "id": "1",
+     "shortName": "TV"
+    },
+    "media": {
+     "shortName": "Tele"
+    },
+    "lang": "en",
+    "region": "us"
+   }
+  ]
+ },
+ {
+  "lg": "eng.1",
+  "shortName": "BOU @ ARS",
+  "broadcasts": []
+ },
+ {
+  "lg": "uefa.champions",
+  "shortName": "RMA @ ARS",
+  "broadcasts": [
+   {
+    "type": {
+     "id": "4",
+     "shortName": "STREAMING"
+    },
+    "media": {
+     "shortName": "Paramount+"
+    },
+    "lang": "en",
+    "region": "us"
+   }
+  ]
+ },
+ {
+  "lg": "uefa.champions",
+  "shortName": "ARS @ BET",
+  "broadcasts": [
+   {
+    "type": {
+     "id": "4",
+     "shortName": "STREAMING"
+    },
+    "media": {
+     "shortName": "Paramount+"
+    },
+    "lang": "en",
+    "region": "us"
+   }
+  ]
+ }
+]

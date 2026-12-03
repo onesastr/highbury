@@ -50,6 +50,15 @@ test('unconfirmed kickoff becomes an all-day event with no reminder', () => {
   assert.ok(!ics.includes('VALARM'))
 })
 
+test('description carries the US TV listing when ESPN has one, and stays plain when it does not', () => {
+  const withTv = buildIcs([matchEvent(fixture({ broadcasts: [{ name: 'NBC', stream: false }, { name: 'Telemundo', stream: false }] }), 'Premier League')], 'x', STAMP)
+  assert.ok(withTv.includes('DESCRIPTION:Premier League. US TV: NBC\\, Telemundo\r\n'))
+  const plain = buildIcs([matchEvent(fixture(), 'Premier League')], 'x', STAMP)
+  assert.ok(plain.includes('DESCRIPTION:Premier League\r\n'))
+  const tbc = buildIcs([matchEvent(fixture({ timeValid: false }), 'Premier League')], 'x', STAMP)
+  assert.ok(tbc.includes('Premier League. Kickoff time to be confirmed'))
+})
+
 test('uid is stable across calls and unique per match/competition', () => {
   const a = matchEvent(fixture(), 'PL').uid
   assert.equal(a, matchEvent(fixture(), 'PL').uid)

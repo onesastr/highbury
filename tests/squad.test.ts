@@ -248,3 +248,40 @@ test('leaderboard: no tie at the cutoff means exactly `count` rows; ties break o
   assert.deepEqual(tie, ['Quick', 'Slow'])
   assert.deepEqual(leaderboard([], 'goals'), { rows: [], hidden: 0 })
 })
+
+// ---- photos ----
+import { toPhotos } from '../api/availability.ts'
+import { attachPhotoCodes, parsePhotoCodes, photoUrl } from '../src/lib/fpl.ts'
+
+test('photos: the function returns a code for EVERY Arsenal player (not just the injured), none from other clubs', () => {
+  const photos = toPhotos(fplFixture)
+  assert.equal(photos.length, 6) // Saka, Martinelli, Zubimendi, Bruno G., Havertz, Raya; the Villa decoy is excluded
+  assert.equal(photos.find((p) => p.dob === '1999-06-11')?.code, 219847) // Havertz is fit, and still gets a face
+  assert.ok(photos.every((p) => Number.isInteger(p.code) && p.code > 0 && p.code !== 999999))
+  assert.throws(() => toPhotos({}), /no-team/)
+})
+
+test('photos: payloads with the function\'s reply shape parse; junk rows are dropped', () => {
+  const codes = parsePhotoCodes({ photos: [{ dob: '2001-09-05', code: 223094 }, { dob: '', code: 1 }, { dob: '2000-01-01', code: -4 }, { dob: '2000-01-02', code: 1.5 }, null, { code: 9 }] })
+  assert.deepEqual([...codes], [['2001-09-05', 223094]])
+  assert.equal(parsePhotoCodes({}).size, 0)
+  assert.equal(parsePhotoCodes(null).size, 0)
+})
+
+test('photos: codes attach to the ESPN roster by date of birth; players FPL has no code for get none', () => {
+  const codes = new Map(toPhotos(fplFixture).map((p) => [p.dob, p.code]))
+  const byPlayer = attachPhotoCodes(players, codes)
+  assert.ok(byPlayer.get(byName('Kai Havertz').id)! > 0)
+  assert.ok(byPlayer.get(byName('Bukayo Saka').id)! > 0)
+  assert.equal(byPlayer.has(byName('Jack Porter').id), false) // academy keeper: no FPL entry, so the UI falls back to the shirt number
+})
+
+test('photos: image URL uses only the two sizes that exist on the CDN', () => {
+  assert.equal(photoUrl(154561, '40x40'), 'https://resources.premierleague.com/premierleague25/photos/players/40x40/154561.png')
+  assert.equal(photoUrl(154561, '110x140'), 'https://resources.premierleague.com/premierleague25/photos/players/110x140/154561.png')
+})
+
+test('function GET: success also carries photo codes', async () => {
+  const { body } = await callWith(async () => new Response(JSON.stringify(fplFixture), { status: 200 }))
+  assert.equal(body.photos.length, 6)
+})
