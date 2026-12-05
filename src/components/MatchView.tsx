@@ -58,7 +58,7 @@ export function MatchView({ league, id }: { league: string; id: string }) {
               )}
             </div>
             {tab === 'preview' && <MatchPreview preview={data.preview} match={data.match} odds={data.odds} />}
-            {tab === 'plays' && <PlayByPlay plays={data.plays} live={data.match.state === 'in'} />}
+            {tab === 'plays' && <PlayByPlay plays={data.plays} match={data.match} live={data.match.state === 'in'} />}
             {tab === 'stats' && <MatchStats stats={data.stats} home={data.match.home.short} away={data.match.away.short} arsenalIsHome={data.match.home.id === ARSENAL_ID} />}
             {tab === 'lineups' && <Lineups lineups={data.lineups} />}
           </>

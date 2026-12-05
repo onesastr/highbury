@@ -20,6 +20,7 @@ export interface Match {
   venue?: string
   timeValid?: boolean // false = ESPN has a placeholder kickoff time (TBC); undefined means confirmed
   broadcasts?: Broadcast[] // US listings only; absent until the broadcasters announce them
+  leagueLabel?: string // ESPN's own name for the competition, for leagues we have no short name for
 }
 
 export interface Broadcast {
@@ -33,8 +34,19 @@ export interface Play {
   text: string
   kind: string // ESPN play type slug: goal, yellow-card, substitution, ...
   team?: string
+  teamId?: string
+  period?: number // 1, 2, 3 (extra time) ... carried forward onto whistle lines that have none of their own
+  at?: PitchSpot // only for event kinds whose location we have checked; see LOCATED_KINDS in espn.ts
   isGoal: boolean
   isKey: boolean // goals, cards, subs, kickoff/whistles - shown in "Key moments"
+}
+
+/** Where something happened, 0-100 on both axes, as seen from the acting team's own attack: x=100 is the goal they attack. */
+export interface PitchSpot {
+  x: number
+  y: number
+  toX?: number // where a shot ended up
+  toY?: number
 }
 
 export interface StatRow {
@@ -274,4 +286,41 @@ export interface MatchLog {
   matches: LogMatch[] // newest first
   byPlayer: Map<string, Map<string, LogEntry>> // playerId -> matchId -> entry (absent = not in the matchday squad)
   failed: number // matches the server could not read
+}
+
+// ---------- other clubs ----------
+
+export interface TeamInfo {
+  id: string
+  name: string
+  short: string
+  logo: string
+  league: string // ESPN slug of the club's domestic league, e.g. "esp.1"
+  standingSummary: string // "2nd in English Premier League"
+}
+
+export interface SplitRecord {
+  played: number
+  won: number
+  drawn: number
+  lost: number
+  gf: number
+  ga: number
+}
+
+export interface TeamSeason {
+  overall: SplitRecord
+  home: SplitRecord
+  away: SplitRecord
+  cleanSheets: number
+  form: FormResult[] // last five finished games in any competition, oldest first
+}
+
+export interface TeamPageData {
+  info: TeamInfo
+  matches: Match[] // soonest first
+  season: TeamSeason
+  standing: TableRow | null // null when the league table could not be loaded
+  scorers: Player[] | null // the club's squad with league stats; null when the roster could not be loaded
+  missing: string[] // parts that failed, so the page can say so instead of showing silent gaps
 }

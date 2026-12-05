@@ -3,6 +3,7 @@ import { MatchesView } from './components/MatchesView'
 import { NewsView } from './components/NewsView'
 import { PlayerView } from './components/PlayerView'
 import { SquadView } from './components/SquadView'
+import { TeamView } from './components/TeamView'
 import { TablesView } from './components/TablesView'
 import { useRoute } from './lib/route'
 
@@ -42,6 +43,7 @@ export default function App() {
         {route.page === 'news' && <NewsView />}
         {route.page === 'squad' && <SquadView />}
         {route.page === 'player' && <PlayerView key={route.id} id={route.id} />}
+        {route.page === 'team' && <TeamView key={route.id} id={route.id} />}
         {route.page === 'match' && <MatchView key={route.id} league={route.league} id={route.id} />}
       </main>
     </div>

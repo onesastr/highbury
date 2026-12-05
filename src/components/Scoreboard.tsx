@@ -2,20 +2,23 @@ import { useEffect, useState } from 'react'
 import type { ClockAnchor, Match } from '../lib/types'
 import { countdown, fmtLong } from '../lib/format'
 import { competitionName } from '../lib/espn'
+import { teamHref } from '../lib/route'
 import { LiveClock } from './LiveClock'
 import { Crest, LiveBadge } from './ui'
 
 function Team({ side }: { side: Match['home'] }) {
   return (
-    <div className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
+    // z-10 keeps the club link clickable above the optional full-card match link.
+    <a href={teamHref(side.id)} className="group relative z-10 flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
       <Crest src={side.logo} name={side.abbr || side.short} size={72} />
-      <span className="font-display text-base font-semibold sm:text-lg">{side.short}</span>
-    </div>
+      <span className="font-display text-base font-semibold group-hover:underline sm:text-lg">{side.short}</span>
+    </a>
   )
 }
 
 /** The big centrepiece: crests, score (or kickoff time), status, venue. */
-export function Scoreboard({ match, eyebrow, clock }: { match: Match; eyebrow?: string; clock?: ClockAnchor | null }) {
+/** `href` makes the whole card open that address, while the club names inside still go to their own pages. */
+export function Scoreboard({ match, eyebrow, clock, href }: { match: Match; eyebrow?: string; clock?: ClockAnchor | null; href?: string }) {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     if (match.state !== 'pre') return
@@ -25,9 +28,12 @@ export function Scoreboard({ match, eyebrow, clock }: { match: Match; eyebrow?: 
 
   const live = match.state === 'in'
   return (
-    <section className={`rounded-2xl border bg-card p-5 sm:p-7 ${live ? 'border-gun/60' : 'border-line'}`}>
+    <section className={`relative rounded-2xl border bg-card p-5 sm:p-7 ${live ? 'border-gun/60' : 'border-line'}`}>
+      {href && (
+        <a href={href} aria-label={`${match.home.short} v ${match.away.short}`} className="absolute inset-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold" />
+      )}
       <div className="mb-5 flex items-center justify-between text-xs text-dim sm:text-sm">
-        <span>{eyebrow ?? competitionName(match.league)}</span>
+        <span>{eyebrow ?? competitionName(match.league, match.leagueLabel)}</span>
         {live ? <LiveBadge /> : <span>{match.state === 'post' ? match.statusText : ''}</span>}
       </div>
       <div className="flex items-center gap-2 sm:gap-6">
