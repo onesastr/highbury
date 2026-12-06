@@ -12,13 +12,13 @@ const LIVE_POLL_MS = 30_000
 const IDLE_POLL_MS = 5 * 60_000
 
 /** Live hero: the schedule feed has no clock data, so pull the match detail to drive the ticking clock. */
-function LiveHero({ match }: { match: Match }) {
+function LiveHero({ match, href }: { match: Match; href: string }) {
   const { data } = usePolled(
     `hero:${match.id}`,
     (signal) => fetchMatchDetail(match.league, match.id, signal),
     () => 15_000,
   )
-  return <Scoreboard match={data?.match ?? match} eyebrow="Happening now" clock={data?.clock} />
+  return <Scoreboard match={data?.match ?? match} eyebrow="Happening now" clock={data?.clock} href={href} />
 }
 
 export function MatchesView() {
@@ -58,9 +58,9 @@ export function MatchesView() {
       {error && <ErrorNote message={error} onRetry={refresh} />}
 
       {hero && (
-        <a href={matchHref(hero.league, hero.id)} className="block">
-          {hero.state === 'in' ? <LiveHero match={hero} /> : <Scoreboard match={hero} eyebrow="Next up" />}
-        </a>
+        hero.state === 'in'
+          ? <LiveHero match={hero} href={matchHref(hero.league, hero.id)} />
+          : <Scoreboard match={hero} eyebrow="Next up" href={matchHref(hero.league, hero.id)} />
       )}
 
       {live.length > 1 && (

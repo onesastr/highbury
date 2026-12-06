@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ARSENAL_ID, TABLE_COMPETITIONS, fetchTables } from '../lib/espn'
 import { usePolled } from '../lib/usePolled'
 import type { Table } from '../lib/types'
+import { teamHref } from '../lib/route'
 import { buildTitleRace } from '../lib/titleRace'
 import { TitleRaceCard } from './TitleRaceCard'
 import { Crest, ErrorNote, Skeleton, Tabs } from './ui'
@@ -40,10 +41,10 @@ function TableCard({ table, showName }: { table: Table; showName: boolean }) {
                   {r.rank}
                 </td>
                 <td className="py-2">
-                  <span className="flex items-center gap-2.5">
+                  <a href={teamHref(r.teamId)} className="flex items-center gap-2.5 hover:underline">
                     <Crest src={r.logo} name={r.abbr || r.team} size={22} />
                     <span className="truncate">{r.team}</span>
-                  </span>
+                  </a>
                 </td>
                 <td className="text-center">{r.played}</td>
                 <td className="hidden text-center sm:table-cell">{r.won}</td>

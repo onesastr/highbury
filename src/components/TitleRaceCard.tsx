@@ -1,3 +1,4 @@
+import { teamHref } from '../lib/route'
 import { raceHeadline } from '../lib/titleRace'
 import type { TitleRace, TitleRival } from '../lib/types'
 import { Crest } from './ui'
@@ -9,8 +10,10 @@ function Rival({ rival }: { rival: TitleRival }) {
   return (
     <div className="rounded-xl bg-card-hi p-3">
       <div className="flex items-center gap-2">
-        <Crest src={rival.logo} name={rival.team} size={22} />
-        <span className="min-w-0 flex-1 truncate text-sm font-semibold">{rival.team}</span>
+        <a href={teamHref(rival.teamId)} className="flex min-w-0 flex-1 items-center gap-2 hover:underline">
+          <Crest src={rival.logo} name={rival.team} size={22} />
+          <span className="truncate text-sm font-semibold">{rival.team}</span>
+        </a>
         <span className="tnum text-xs text-dim">#{rival.rank}</span>
       </div>
       <div className="mt-2 flex items-baseline gap-2">

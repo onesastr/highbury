@@ -1,7 +1,8 @@
 // The ONLY file that knows ESPN's JSON shape. If ESPN changes (it's an unofficial API),
 // or we swap providers, the damage stays in here.
+import { summariseSeason } from './teamStats.ts'
 import type {
-  ClockAnchor, Broadcast, Competition, CompetitionLine, FormGame, FormResult, H2HGame, Lineup, Match, MatchDetail, MatchOdds, MatchState, OddsLine, Play, Player, PlayerDetail, PlayerStats, Position, PreviewData, RecentGame, Side, StatRow, Table, TableRow,
+  ClockAnchor, Broadcast, Competition, CompetitionLine, FormGame, FormResult, H2HGame, Lineup, Match, MatchDetail, MatchOdds, MatchState, OddsLine, Play, Player, PlayerDetail, PlayerStats, Position, PreviewData, PitchSpot, RecentGame, Side, TeamInfo, TeamPageData, StatRow, Table, TableRow,
 } from './types'
 
 export const ARSENAL_ID = '359'
@@ -12,8 +13,22 @@ export const COMPETITIONS: Competition[] = [
   { slug: 'eng.league_cup', short: 'EFL', name: 'Carabao Cup' },
   { slug: 'eng.fa', short: 'FA', name: 'FA Cup' },
 ]
-export const competitionName = (slug: string) => COMPETITIONS.find((c) => c.slug === slug)?.name ?? slug
-export const competitionShort = (slug: string) => COMPETITIONS.find((c) => c.slug === slug)?.short ?? slug
+// Other clubs' domestic leagues and European cups, so a team page reads "La Liga", not "esp.1".
+const OTHER_LEAGUES: Record<string, { short: string; name: string }> = {
+  'esp.1': { short: 'LL', name: 'La Liga' },
+  'ger.1': { short: 'BUN', name: 'Bundesliga' },
+  'ita.1': { short: 'SA', name: 'Serie A' },
+  'fra.1': { short: 'L1', name: 'Ligue 1' },
+  'ned.1': { short: 'ERE', name: 'Eredivisie' },
+  'por.1': { short: 'LP', name: 'Primeira Liga' },
+  'uefa.europa': { short: 'UEL', name: 'Europa League' },
+  'uefa.europa.conf': { short: 'UECL', name: 'Conference League' },
+}
+/** `label` is ESPN's own name for the competition (from the schedule feed): the fallback for leagues we do not list. */
+export const competitionName = (slug: string, label?: string) =>
+  COMPETITIONS.find((c) => c.slug === slug)?.name ?? OTHER_LEAGUES[slug]?.name ?? label ?? slug
+export const competitionShort = (slug: string, label?: string) =>
+  COMPETITIONS.find((c) => c.slug === slug)?.short ?? OTHER_LEAGUES[slug]?.short ?? label ?? slug
 export const TABLE_COMPETITIONS = COMPETITIONS.filter((c) => c.slug === 'eng.1' || c.slug === 'uefa.champions')
 
 // In the browser we go through the same-origin proxy (see vite.config.ts); plain Node scripts hit ESPN directly.
@@ -90,16 +105,17 @@ function toMatch(event: Json, league: string, statusOverride?: Json): Match {
     venue: comp.venue?.fullName ?? event.venue?.fullName,
     timeValid: comp.timeValid === false || event.timeValid === false ? false : undefined,
     broadcasts: toBroadcasts(comp.broadcasts).length ? toBroadcasts(comp.broadcasts) : undefined,
+    leagueLabel: typeof event.league?.name === 'string' ? event.league.name : undefined,
   }
 }
 
 const stateRank: Record<MatchState, number> = { pre: 0, in: 1, post: 2 }
 
-/** Every Arsenal match across competitions: results + fixtures, deduped, soonest-first. */
-export async function fetchArsenalMatches(signal?: AbortSignal): Promise<Match[]> {
-  const jobs = COMPETITIONS.flatMap((c) => [
-    { c, url: `${SITE}/${c.slug}/teams/${ARSENAL_ID}/schedule` },
-    { c, url: `${SITE}/${c.slug}/teams/${ARSENAL_ID}/schedule?fixture=true` },
+/** Every match a club has across the given competitions: results + fixtures, deduped, soonest-first. */
+export async function fetchTeamMatches(teamId: string, slugs: readonly string[], signal?: AbortSignal): Promise<Match[]> {
+  const jobs = slugs.flatMap((slug) => [
+    { slug, url: `${SITE}/${slug}/teams/${teamId}/schedule` },
+    { slug, url: `${SITE}/${slug}/teams/${teamId}/schedule?fixture=true` },
   ])
   const settled = await Promise.allSettled(jobs.map((j) => getJson(j.url, signal)))
 
@@ -111,13 +127,16 @@ export async function fetchArsenalMatches(signal?: AbortSignal): Promise<Match[]
   settled.forEach((s, i) => {
     if (s.status !== 'fulfilled') return
     for (const ev of s.value.events ?? []) {
-      const m = toMatch(ev, jobs[i].c.slug)
+      const m = toMatch(ev, jobs[i].slug)
       const prev = byId.get(m.id)
       if (!prev || stateRank[m.state] > stateRank[prev.state]) byId.set(m.id, m)
     }
   })
   return [...byId.values()].sort((a, b) => a.date.localeCompare(b.date))
 }
+
+/** Every Arsenal match across our four competitions. */
+export const fetchArsenalMatches = (signal?: AbortSignal) => fetchTeamMatches(ARSENAL_ID, COMPETITIONS.map((c) => c.slug), signal)
 
 const KEY_KINDS = new Set([
   'kickoff', 'halftime', 'start-2nd-half', 'end-regular-time', 'full-time', 'end-half', 'start-half',
@@ -130,16 +149,43 @@ const WHISTLE = /^(first half|second half|match|extra time|penalty shootout)\b.*
 const goalKind = (kind: string, scoring: boolean) =>
   scoring || kind === 'own-goal' || (/^goal(?!.*(cancel|disallow))/.test(kind) && kind !== 'no-goal')
 
-function toPlays(summary: Json): Play[] {
+// Pitch positions are only trusted for kinds checked against a real match (Brentford v Arsenal): every one of
+// these is in the acting team's attacking frame. Fouls also carry coordinates, but whose frame they use is
+// unclear (the row's team is the fouler, the spot may be the fouled player's), so they stay off the pitch.
+const LOCATED_KINDS = new Set(['goal', 'shot-on-target', 'shot-off-target', 'shot-blocked', 'shot-hit-woodwork', 'corner-awarded', 'offside'])
+
+const inRange = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 100
+
+function toSpot(play: Json): PitchSpot | undefined {
+  if (!inRange(play?.fieldPositionX) || !inRange(play?.fieldPositionY)) return undefined
+  const spot: PitchSpot = { x: play.fieldPositionX, y: play.fieldPositionY }
+  if (inRange(play.fieldPosition2X) && inRange(play.fieldPosition2Y)) {
+    spot.toX = play.fieldPosition2X
+    spot.toY = play.fieldPosition2Y
+  }
+  return spot
+}
+
+export function toPlays(summary: Json): Play[] {
+  // Commentary rows name their team but give no id, so look the id up from the match header.
+  const idByName = new Map<string, string>()
+  for (const c of summary.header?.competitions?.[0]?.competitors ?? []) {
+    if (c.team?.displayName && c.team?.id !== undefined) idByName.set(c.team.displayName, String(c.team.id))
+  }
+  let period: number | undefined // whistle lines ("Second Half begins") have no period, so they inherit the last one seen
   const plays: Play[] = (summary.commentary ?? []).map((c: Json): Play => {
     const kind: string = c.play?.type?.type ?? 'commentary'
     const isGoal = goalKind(kind, Boolean(c.play?.scoringPlay))
+    if (typeof c.play?.period?.number === 'number') period = c.play.period.number
     return {
       key: `c${c.sequence}`,
       minute: c.time?.displayValue ?? '',
       text: c.text ?? c.play?.text ?? '',
       kind,
       team: c.play?.team?.displayName,
+      teamId: idByName.get(c.play?.team?.displayName),
+      period,
+      at: LOCATED_KINDS.has(kind) ? toSpot(c.play) : undefined,
       isGoal,
       isKey: isGoal || KEY_KINDS.has(kind) || (kind === 'commentary' && WHISTLE.test(c.text ?? '')),
     }
@@ -518,4 +564,56 @@ export function toOdds(summary: Json): MatchOdds | null {
   const away = pct(probs[2])
   // Rounding three numbers can total 99 or 101; park the difference on the draw, the least-watched leg.
   return { lines, chances: { home, away, draw: 100 - home - away }, total }
+}
+
+// ---------- other clubs ----------
+
+export function toTeamInfo(json: Json): TeamInfo | null {
+  const t = json?.team
+  if (!t?.id || !t.displayName) return null
+  return {
+    id: String(t.id),
+    name: t.displayName,
+    short: t.shortDisplayName ?? t.displayName,
+    logo: logoOf(t),
+    league: String(t.defaultLeague?.slug ?? ''),
+    standingSummary: String(t.standingSummary ?? ''),
+  }
+}
+
+const EUROPE = ['uefa.champions', 'uefa.europa', 'uefa.europa.conf']
+
+/** Competitions worth asking about for a club: its league, the European cups, and the English cups for English clubs. */
+export const teamCompetitions = (domesticLeague: string): string[] => [
+  ...new Set([domesticLeague, ...EUROPE, ...(domesticLeague === 'eng.1' ? ['eng.league_cup', 'eng.fa'] : [])].filter(Boolean)),
+]
+
+/**
+ * Everything the team page shows. The club's identity and fixtures are essential (we throw without them);
+ * the league table and squad stats are extras, so each fails alone and is reported in `missing`.
+ */
+export async function fetchTeamPage(id: string, signal?: AbortSignal): Promise<TeamPageData> {
+  const info = toTeamInfo(await getJson(`${SITE}/all/teams/${encodeURIComponent(id)}`, signal))
+  if (!info) throw new Error('Team not found')
+
+  const [matches, tables, roster] = await Promise.allSettled([
+    fetchTeamMatches(info.id, teamCompetitions(info.league), signal),
+    info.league ? fetchTables(info.league, signal) : Promise.reject(new Error('no league')),
+    info.league ? getJson(`${SITE}/${info.league}/teams/${info.id}/roster`, signal).then(toPlayers) : Promise.reject(new Error('no league')),
+  ])
+  if (matches.status === 'rejected') throw matches.reason
+
+  const missing: string[] = []
+  const standing = tables.status === 'fulfilled' ? tables.value.flatMap((t) => t.rows).find((r) => r.teamId === info.id) ?? null : null
+  if (!standing) missing.push('league table')
+  if (roster.status === 'rejected') missing.push('squad stats')
+
+  return {
+    info,
+    matches: matches.value,
+    season: summariseSeason(matches.value, info.id, info.league),
+    standing,
+    scorers: roster.status === 'fulfilled' ? roster.value : null,
+    missing,
+  }
 }
