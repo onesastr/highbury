@@ -58,6 +58,7 @@ export interface StatRow {
 
 export interface LineupPlayer {
   jersey: string
+  place: number | null // ESPN's formation slot, 1-11 for starters; see lib/formation.ts
   name: string
   position: string
   starter: boolean

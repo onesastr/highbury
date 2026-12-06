@@ -1,5 +1,6 @@
 // The ONLY file that knows ESPN's JSON shape. If ESPN changes (it's an unofficial API),
 // or we swap providers, the damage stays in here.
+import { sharedRequests, untilAborted } from './shared.ts'
 import { summariseSeason } from './teamStats.ts'
 import type {
   ClockAnchor, Broadcast, Competition, CompetitionLine, FormGame, FormResult, H2HGame, Lineup, Match, MatchDetail, MatchOdds, MatchState, OddsLine, Play, Player, PlayerDetail, PlayerStats, Position, PreviewData, PitchSpot, RecentGame, Side, TeamInfo, TeamPageData, StatRow, Table, TableRow,
@@ -221,13 +222,14 @@ function toStats(summary: Json): StatRow[] {
   }))
 }
 
-function toLineups(summary: Json): Lineup[] {
+export function toLineups(summary: Json): Lineup[] {
   return (summary.rosters ?? []).map((r: Json): Lineup => ({
     side: r.homeAway,
     team: r.team?.displayName ?? '',
     formation: r.formation ?? '',
     players: (r.roster ?? []).map((p: Json) => ({
       jersey: String(p.jersey ?? ''),
+      place: Number.isInteger(Number(p.formationPlace)) && Number(p.formationPlace) > 0 ? Number(p.formationPlace) : null,
       name: p.athlete?.displayName ?? '',
       position: p.position?.abbreviation ?? '',
       starter: Boolean(p.starter),
@@ -442,16 +444,6 @@ export function toPlayers(roster: Json): Player[] {
 const SQUAD_TTL_MS = 60_000
 let squadMemo: { at: number; promise: Promise<Player[]> } | null = null
 
-/** Reject when THIS caller cancels, without touching the request other callers share. */
-function untilAborted<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
-  if (!signal) return promise
-  return new Promise<T>((resolve, reject) => {
-    if (signal.aborted) return reject(signal.reason)
-    signal.addEventListener('abort', () => reject(signal.reason), { once: true })
-    promise.then(resolve, reject)
-  })
-}
-
 /**
  * The roster payload is ~225KB and both the squad list and a player page need it, so reuse a
  * recent copy instead of downloading it twice when you tap a name. The shared request deliberately
@@ -622,33 +614,22 @@ export async function fetchTeamPage(id: string, signal?: AbortSignal): Promise<T
 
 // ---------- a club's results, shared between the match page's tabs ----------
 
-const RESULTS_TTL_MS = 5 * 60_000
-const resultsMemo = new Map<string, { at: number; promise: Promise<Match[]> }>()
+const clubResults = sharedRequests<Match[]>(5 * 60_000)
 
 /**
  * Every finished game of a club across its league, European cups and (for English clubs) domestic cups.
- * The match page asks for both clubs each time the Preview tab opens, so a recent copy is reused. The shared
- * request takes NO abort signal, because several callers can hold it and one unmounting must not cancel it
- * for the rest (the squad fetch learned this the hard way). Failures are never cached.
+ * The match page asks for both clubs each time the Preview tab opens, so a recent copy is reused (see shared.ts).
  */
 export function fetchClubResults(id: string, signal?: AbortSignal): Promise<Match[]> {
-  let entry = resultsMemo.get(id)
-  if (!entry || Date.now() - entry.at > RESULTS_TTL_MS) {
-    const promise = getJson(`${SITE}/all/teams/${encodeURIComponent(id)}`).then((j) => {
-      const info = toTeamInfo(j)
-      if (!info) throw new Error('Team not found')
-      return fetchTeamMatches(info.id, teamCompetitions(info.league), undefined, { fixtures: false })
-    })
-    entry = { at: Date.now(), promise }
-    resultsMemo.set(id, entry)
-    const mine = entry
-    promise.catch(() => { if (resultsMemo.get(id) === mine) resultsMemo.delete(id) })
-  }
-  return untilAborted(entry.promise, signal)
+  return clubResults.get(id, async () => {
+    const info = toTeamInfo(await getJson(`${SITE}/all/teams/${encodeURIComponent(id)}`))
+    if (!info) throw new Error('Team not found')
+    return fetchTeamMatches(info.id, teamCompetitions(info.league), undefined, { fixtures: false })
+  }, signal)
 }
 
 /** Clear the shared copies (tests need a cold start). */
-export const clearClubResults = () => resultsMemo.clear()
+export const clearClubResults = () => clubResults.clear()
 
 /** The domestic leagues' tables are plain ones where "best attack in the league" is meaningful. */
 export const isDomesticLeague = (slug: string) => /^[a-z]{3}\.1$/.test(slug)

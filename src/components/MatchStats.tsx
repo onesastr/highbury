@@ -1,4 +1,7 @@
-import type { Lineup, StatRow } from '../lib/types'
+import { placeStarters } from '../lib/formation'
+import type { Lineup, Match, StatRow } from '../lib/types'
+import { LineupPitch } from './LineupPitch'
+import { Unavailable } from './Unavailable'
 
 function Bar({ row, homeColor, awayColor }: { row: StatRow; homeColor: string; awayColor: string }) {
   const total = row.home + row.away
@@ -40,22 +43,34 @@ export function MatchStats({ stats, home, away, arsenalIsHome }: { stats: StatRo
   )
 }
 
-export function Lineups({ lineups }: { lineups: Lineup[] }) {
-  if (lineups.length === 0) {
-    return <p className="rounded-xl border border-line bg-card px-4 py-8 text-center text-sm text-dim">Lineups are announced about an hour before kickoff.</p>
-  }
+export function Lineups({ lineups, match }: { lineups: Lineup[]; match: Match }) {
+  const drawn = lineups.length === 2 && lineups.every((l) => placeStarters(l) !== null)
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {lineups.map((l) => (
-        <section key={l.side} className="rounded-2xl border border-line bg-card p-4">
-          <h3 className="mb-3 flex items-baseline justify-between text-sm font-semibold">
-            {l.team}
-            <span className="text-xs font-normal text-dim">{l.formation}</span>
-          </h3>
-          <PlayerList title="Starting XI" players={l.players.filter((p) => p.starter)} />
-          <PlayerList title="Bench" players={l.players.filter((p) => !p.starter)} />
-        </section>
-      ))}
+    <div className="space-y-5">
+      {lineups.length === 0 ? (
+        <p className="rounded-xl border border-line bg-card px-4 py-8 text-center text-sm text-dim">Lineups are announced about an hour before kickoff.</p>
+      ) : (
+        <>
+          {drawn && <LineupPitch lineups={lineups} match={match} />}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {lineups.map((l) => (
+              <section key={l.side} className="rounded-2xl border border-line bg-card p-4">
+                <h3 className="mb-3 flex items-baseline justify-between text-sm font-semibold">
+                  {l.team}
+                  <span className="text-xs font-normal text-dim">{l.formation}</span>
+                </h3>
+                {/* The pitch already shows the starters; without it (an unmapped formation) the list does. */}
+                {!drawn && <PlayerList title="Starting XI" players={l.players.filter((p) => p.starter)} />}
+                <PlayerList title={drawn ? 'Substitutes' : 'Bench'} players={l.players.filter((p) => !p.starter)} />
+                {drawn && l.players.some((p) => p.starter && p.subbedOut) && (
+                  <p className="mt-3 text-[11px] text-dim">↓ Substituted off: {l.players.filter((p) => p.starter && p.subbedOut).map((p) => p.name).join(', ')}</p>
+                )}
+              </section>
+            ))}
+          </div>
+        </>
+      )}
+      <Unavailable match={match} />
     </div>
   )
 }
