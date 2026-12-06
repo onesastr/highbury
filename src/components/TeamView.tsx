@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { competitionName, fetchTeamPage } from '../lib/espn'
+import { ARSENAL_ID, competitionName, fetchTeamPage } from '../lib/espn'
 import { leaderboard, type Metric } from '../lib/leaders'
 import { splitMatches } from '../lib/teamStats'
 import type { FormResult, Match, Player, SplitRecord, TeamPageData } from '../lib/types'
@@ -177,6 +177,12 @@ export function TeamView({ id }: { id: string }) {
             {tab === 'fixtures' && <MatchList matches={split.fixtures} empty="No fixtures scheduled right now." />}
             {tab === 'results' && <MatchList matches={split.results} empty="No results yet." />}
             {tab === 'stats' && <Stats data={data} />}
+            {/* The Squad tab has what a generic club page cannot: injuries, photos and per-player match logs. */}
+            {data.info.id === ARSENAL_ID && (
+              <a href="#/squad" className="block rounded-xl border border-line bg-card px-4 py-3 text-center text-sm font-semibold text-gold hover:bg-card-hi">
+                Full squad, injuries and player pages →
+              </a>
+            )}
             {data.missing.length > 0 && <p className="text-center text-xs text-dim">Could not load: {data.missing.join(', ')}.</p>}
           </>
         )

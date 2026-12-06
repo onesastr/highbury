@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ARSENAL_ID } from './espn'
 
 export type Route =
   | { page: 'matches' }
@@ -21,8 +20,7 @@ export function parseHash(hash: string): Route {
   return { page: 'matches' }
 }
 
-// Arsenal already have the Squad tab, which is richer than a generic club page.
-export const teamHref = (id: string) => (id === ARSENAL_ID ? '#/squad' : `#/team/${encodeURIComponent(id)}`)
+export const teamHref = (id: string) => `#/team/${encodeURIComponent(id)}`
 export const playerHref = (id: string) => `#/player/${id}`
 export const matchHref = (league: string, id: string) => `#/match/${league}/${id}`
 
