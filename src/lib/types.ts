@@ -324,3 +324,28 @@ export interface TeamPageData {
   scorers: Player[] | null // the club's squad with league stats; null when the roster could not be loaded
   missing: string[] // parts that failed, so the page can say so instead of showing silent gaps
 }
+
+// ---------- other games this round (from /api/round) ----------
+
+export interface RoundSide {
+  id: string
+  name: string
+  short: string
+  abbr: string
+  logo: string
+  score: number | null
+}
+
+export interface RoundGame {
+  id: string
+  date: string
+  state: MatchState
+  statusText: string
+  home: RoundSide
+  away: RoundSide
+}
+
+export interface RoundInfo {
+  games: RoundGame[] // kick-off order
+  complete: boolean // false when part of the week could not be read, so the list may be short
+}

@@ -54,11 +54,10 @@ const num = (v: Json): number | null => {
 
 // ESPN publishes a "-dark" crest variant built for dark backgrounds (Spurs navy, Liverpool red etc.
 // are unreadable otherwise). <Crest> falls back to the standard URL if the dark one 404s.
-const logoOf = (team: Json): string => {
-  const href: string =
-    team?.logo ?? team?.logos?.find((l: Json) => l.rel?.includes('default'))?.href ?? team?.logos?.[0]?.href ?? ''
-  return href.replace('/teamlogos/soccer/500/', '/teamlogos/soccer/500-dark/')
-}
+/** The dark-theme version of an ESPN crest address (the standard crests are navy on navy here). */
+export const toDarkLogo = (href: string): string => href.replace('/teamlogos/soccer/500/', '/teamlogos/soccer/500-dark/')
+const logoOf = (team: Json): string =>
+  toDarkLogo(team?.logo ?? team?.logos?.find((l: Json) => l.rel?.includes('default'))?.href ?? team?.logos?.[0]?.href ?? '')
 
 function toSide(c: Json): Side {
   const t = c.team ?? {}
@@ -112,10 +111,13 @@ function toMatch(event: Json, league: string, statusOverride?: Json): Match {
 const stateRank: Record<MatchState, number> = { pre: 0, in: 1, post: 2 }
 
 /** Every match a club has across the given competitions: results + fixtures, deduped, soonest-first. */
-export async function fetchTeamMatches(teamId: string, slugs: readonly string[], signal?: AbortSignal): Promise<Match[]> {
+export async function fetchTeamMatches(
+  teamId: string, slugs: readonly string[], signal?: AbortSignal, { fixtures = true }: { fixtures?: boolean } = {},
+): Promise<Match[]> {
+  // `fixtures: false` skips the upcoming-games requests, halving the traffic when only results matter.
   const jobs = slugs.flatMap((slug) => [
     { slug, url: `${SITE}/${slug}/teams/${teamId}/schedule` },
-    { slug, url: `${SITE}/${slug}/teams/${teamId}/schedule?fixture=true` },
+    ...(fixtures ? [{ slug, url: `${SITE}/${slug}/teams/${teamId}/schedule?fixture=true` }] : []),
   ])
   const settled = await Promise.allSettled(jobs.map((j) => getJson(j.url, signal)))
 
@@ -617,3 +619,39 @@ export async function fetchTeamPage(id: string, signal?: AbortSignal): Promise<T
     missing,
   }
 }
+
+// ---------- a club's results, shared between the match page's tabs ----------
+
+const RESULTS_TTL_MS = 5 * 60_000
+const resultsMemo = new Map<string, { at: number; promise: Promise<Match[]> }>()
+
+/**
+ * Every finished game of a club across its league, European cups and (for English clubs) domestic cups.
+ * The match page asks for both clubs each time the Preview tab opens, so a recent copy is reused. The shared
+ * request takes NO abort signal, because several callers can hold it and one unmounting must not cancel it
+ * for the rest (the squad fetch learned this the hard way). Failures are never cached.
+ */
+export function fetchClubResults(id: string, signal?: AbortSignal): Promise<Match[]> {
+  let entry = resultsMemo.get(id)
+  if (!entry || Date.now() - entry.at > RESULTS_TTL_MS) {
+    const promise = getJson(`${SITE}/all/teams/${encodeURIComponent(id)}`).then((j) => {
+      const info = toTeamInfo(j)
+      if (!info) throw new Error('Team not found')
+      return fetchTeamMatches(info.id, teamCompetitions(info.league), undefined, { fixtures: false })
+    })
+    entry = { at: Date.now(), promise }
+    resultsMemo.set(id, entry)
+    const mine = entry
+    promise.catch(() => { if (resultsMemo.get(id) === mine) resultsMemo.delete(id) })
+  }
+  return untilAborted(entry.promise, signal)
+}
+
+/** Clear the shared copies (tests need a cold start). */
+export const clearClubResults = () => resultsMemo.clear()
+
+/** The domestic leagues' tables are plain ones where "best attack in the league" is meaningful. */
+export const isDomesticLeague = (slug: string) => /^[a-z]{3}\.1$/.test(slug)
+
+/** Competitions with a table worth a tab: domestic leagues and the Champions League. */
+export const hasTable = (slug: string) => isDomesticLeague(slug) || slug === 'uefa.champions'

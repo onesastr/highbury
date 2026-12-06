@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { defineConfig, type Plugin } from 'vite'
 import { GET as availability } from './api/availability.ts'
 import { GET as matchlog } from './api/matchlog.ts'
+import { GET as round } from './api/round.ts'
 
 // The browser talks to same-origin /espn/*; Vite forwards to ESPN. This avoids depending on
 // an unofficial API's CORS policy, and gives us one place to add caching or swap providers.
@@ -47,12 +48,14 @@ const squadProxy = {
 
 // The /api/* handlers are Vercel Functions in production (api/*.ts). Run the very same handlers under
 // `dev` and `preview` so what we test locally is the code that ships.
-const apiRoutes: Record<string, () => Promise<Response>> = {
+const apiRoutes: Record<string, (req: Request) => Promise<Response>> = {
   '/api/availability': availability,
   '/api/matchlog': matchlog,
+  '/api/round': round,
 }
-const serve = (handler: () => Promise<Response>) => async (_req: IncomingMessage, res: ServerResponse) => {
-  const r = await handler()
+const serve = (handler: (req: Request) => Promise<Response>) => async (req: IncomingMessage, res: ServerResponse) => {
+  // `originalUrl` still has the /api/... prefix that connect strips from `url`; handlers read the query from it.
+  const r = await handler(new Request(`http://localhost${(req as IncomingMessage & { originalUrl?: string }).originalUrl ?? req.url ?? ''}`))
   res.statusCode = r.status
   r.headers.forEach((value, key) => res.setHeader(key, value))
   res.end(await r.text())

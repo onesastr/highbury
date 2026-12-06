@@ -1,5 +1,6 @@
 import type { FormGame, FormResult, H2HGame, Match, MatchOdds, PreviewData } from '../lib/types'
 import { fmtDayMonth, fmtMonthYear } from '../lib/format'
+import { MatchInsights } from './MatchInsights'
 import { OddsCard } from './OddsCard'
 import { WhereToWatch } from './WhereToWatch'
 
@@ -76,6 +77,7 @@ export function MatchPreview({ preview, match, odds }: { preview: PreviewData; m
   return (
     <div className="space-y-5">
       <WhereToWatch broadcasts={match.broadcasts} state={match.state} />
+      <MatchInsights match={match} meetings={meetings} />
       <section className="space-y-5 rounded-2xl border border-line bg-card p-4">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-dim">Form · last 5 before this match</h2>
         <FormRow team={match.home.short} games={homeForm} />

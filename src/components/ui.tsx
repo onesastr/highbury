@@ -40,17 +40,19 @@ export function LiveBadge({ text }: { text?: string }) {
 export function Tabs<T extends string>({
   value, onChange, items,
 }: { value: T; onChange: (v: T) => void; items: { id: T; label: ReactNode }[] }) {
+  // Five labels do not fit a 390px phone at the normal size, so a crowded bar is set a little tighter.
+  const crowded = items.length > 4
   return (
-    <div role="tablist" className="inline-flex gap-1 rounded-xl border border-line bg-card p-1">
+    <div role="tablist" className="inline-flex max-w-full gap-1 overflow-x-auto rounded-xl border border-line bg-card p-1 [scrollbar-width:none]">
       {items.map((it) => (
         <button
           key={it.id}
           role="tab"
           aria-selected={value === it.id}
           onClick={() => onChange(it.id)}
-          className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors ${
-            value === it.id ? 'bg-gun text-white' : 'text-dim hover:text-ink'
-          }`}
+          className={`shrink-0 rounded-lg py-1.5 font-medium transition-colors ${
+            crowded ? 'px-2 text-[13px] sm:px-3.5 sm:text-sm' : 'px-3.5 text-sm'
+          } ${value === it.id ? 'bg-gun text-white' : 'text-dim hover:text-ink'}`}
         >
           {it.label}
         </button>
