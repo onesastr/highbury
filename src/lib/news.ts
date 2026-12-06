@@ -3,6 +3,8 @@
 // We only ever store headline, a short plain-text teaser, a thumbnail URL and the link back
 // to the publisher. We never render publisher HTML and never copy full article bodies.
 
+import { sharedRequests } from './shared.ts'
+
 export type NewsGroup = 'press' | 'fans'
 export type NewsTopic = 'transfers' | 'general'
 export type NewsKind = 'article' | 'video' | 'podcast'
@@ -187,6 +189,11 @@ export async function fetchNews(signal?: AbortSignal): Promise<NewsResult> {
 
   return { items, failed }
 }
+
+/** The match page asks for the news each time its Preview tab opens, so a recent copy is shared (see shared.ts). */
+const sharedNews = sharedRequests<NewsResult>(2 * 60_000)
+export const fetchNewsShared = (signal?: AbortSignal) => sharedNews.get('all', () => fetchNews(), signal)
+export const clearSharedNews = () => sharedNews.clear()
 
 // ---------- offline cache ----------
 

@@ -58,6 +58,7 @@ export interface StatRow {
 
 export interface LineupPlayer {
   jersey: string
+  place: number | null // ESPN's formation slot, 1-11 for starters; see lib/formation.ts
   name: string
   position: string
   starter: boolean
@@ -323,4 +324,29 @@ export interface TeamPageData {
   standing: TableRow | null // null when the league table could not be loaded
   scorers: Player[] | null // the club's squad with league stats; null when the roster could not be loaded
   missing: string[] // parts that failed, so the page can say so instead of showing silent gaps
+}
+
+// ---------- other games this round (from /api/round) ----------
+
+export interface RoundSide {
+  id: string
+  name: string
+  short: string
+  abbr: string
+  logo: string
+  score: number | null
+}
+
+export interface RoundGame {
+  id: string
+  date: string
+  state: MatchState
+  statusText: string
+  home: RoundSide
+  away: RoundSide
+}
+
+export interface RoundInfo {
+  games: RoundGame[] // kick-off order
+  complete: boolean // false when part of the week could not be read, so the list may be short
 }

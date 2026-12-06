@@ -1,5 +1,6 @@
 // The ONLY file that knows ESPN's JSON shape. If ESPN changes (it's an unofficial API),
 // or we swap providers, the damage stays in here.
+import { sharedRequests, untilAborted } from './shared.ts'
 import { summariseSeason } from './teamStats.ts'
 import type {
   ClockAnchor, Broadcast, Competition, CompetitionLine, FormGame, FormResult, H2HGame, Lineup, Match, MatchDetail, MatchOdds, MatchState, OddsLine, Play, Player, PlayerDetail, PlayerStats, Position, PreviewData, PitchSpot, RecentGame, Side, TeamInfo, TeamPageData, StatRow, Table, TableRow,
@@ -54,11 +55,10 @@ const num = (v: Json): number | null => {
 
 // ESPN publishes a "-dark" crest variant built for dark backgrounds (Spurs navy, Liverpool red etc.
 // are unreadable otherwise). <Crest> falls back to the standard URL if the dark one 404s.
-const logoOf = (team: Json): string => {
-  const href: string =
-    team?.logo ?? team?.logos?.find((l: Json) => l.rel?.includes('default'))?.href ?? team?.logos?.[0]?.href ?? ''
-  return href.replace('/teamlogos/soccer/500/', '/teamlogos/soccer/500-dark/')
-}
+/** The dark-theme version of an ESPN crest address (the standard crests are navy on navy here). */
+export const toDarkLogo = (href: string): string => href.replace('/teamlogos/soccer/500/', '/teamlogos/soccer/500-dark/')
+const logoOf = (team: Json): string =>
+  toDarkLogo(team?.logo ?? team?.logos?.find((l: Json) => l.rel?.includes('default'))?.href ?? team?.logos?.[0]?.href ?? '')
 
 function toSide(c: Json): Side {
   const t = c.team ?? {}
@@ -112,10 +112,13 @@ function toMatch(event: Json, league: string, statusOverride?: Json): Match {
 const stateRank: Record<MatchState, number> = { pre: 0, in: 1, post: 2 }
 
 /** Every match a club has across the given competitions: results + fixtures, deduped, soonest-first. */
-export async function fetchTeamMatches(teamId: string, slugs: readonly string[], signal?: AbortSignal): Promise<Match[]> {
+export async function fetchTeamMatches(
+  teamId: string, slugs: readonly string[], signal?: AbortSignal, { fixtures = true }: { fixtures?: boolean } = {},
+): Promise<Match[]> {
+  // `fixtures: false` skips the upcoming-games requests, halving the traffic when only results matter.
   const jobs = slugs.flatMap((slug) => [
     { slug, url: `${SITE}/${slug}/teams/${teamId}/schedule` },
-    { slug, url: `${SITE}/${slug}/teams/${teamId}/schedule?fixture=true` },
+    ...(fixtures ? [{ slug, url: `${SITE}/${slug}/teams/${teamId}/schedule?fixture=true` }] : []),
   ])
   const settled = await Promise.allSettled(jobs.map((j) => getJson(j.url, signal)))
 
@@ -219,13 +222,14 @@ function toStats(summary: Json): StatRow[] {
   }))
 }
 
-function toLineups(summary: Json): Lineup[] {
+export function toLineups(summary: Json): Lineup[] {
   return (summary.rosters ?? []).map((r: Json): Lineup => ({
     side: r.homeAway,
     team: r.team?.displayName ?? '',
     formation: r.formation ?? '',
     players: (r.roster ?? []).map((p: Json) => ({
       jersey: String(p.jersey ?? ''),
+      place: Number.isInteger(Number(p.formationPlace)) && Number(p.formationPlace) > 0 ? Number(p.formationPlace) : null,
       name: p.athlete?.displayName ?? '',
       position: p.position?.abbreviation ?? '',
       starter: Boolean(p.starter),
@@ -440,16 +444,6 @@ export function toPlayers(roster: Json): Player[] {
 const SQUAD_TTL_MS = 60_000
 let squadMemo: { at: number; promise: Promise<Player[]> } | null = null
 
-/** Reject when THIS caller cancels, without touching the request other callers share. */
-function untilAborted<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
-  if (!signal) return promise
-  return new Promise<T>((resolve, reject) => {
-    if (signal.aborted) return reject(signal.reason)
-    signal.addEventListener('abort', () => reject(signal.reason), { once: true })
-    promise.then(resolve, reject)
-  })
-}
-
 /**
  * The roster payload is ~225KB and both the squad list and a player page need it, so reuse a
  * recent copy instead of downloading it twice when you tap a name. The shared request deliberately
@@ -617,3 +611,42 @@ export async function fetchTeamPage(id: string, signal?: AbortSignal): Promise<T
     missing,
   }
 }
+
+// ---------- games in progress, for the live table ----------
+
+/**
+ * Every game of this competition that is being played right now. ESPN's scoreboard with no date is the
+ * current matchday (a Saturday's games on a Saturday), about 40KB, so callers poll it only while something
+ * is live. A game ESPN has not given a score for is left out: counting it as 0-0 would move the table.
+ */
+export async function fetchLiveGames(slug: string, signal?: AbortSignal): Promise<Match[]> {
+  const j = await getJson(`${SITE}/${slug}/scoreboard`, signal)
+  return (j.events ?? [])
+    .map((ev: Json) => toMatch(ev, slug))
+    .filter((m: Match) => m.state === 'in' && m.home.score !== null && m.away.score !== null)
+}
+
+// ---------- a club's results, shared between the match page's tabs ----------
+
+const clubResults = sharedRequests<Match[]>(5 * 60_000)
+
+/**
+ * Every finished game of a club across its league, European cups and (for English clubs) domestic cups.
+ * The match page asks for both clubs each time the Preview tab opens, so a recent copy is reused (see shared.ts).
+ */
+export function fetchClubResults(id: string, signal?: AbortSignal): Promise<Match[]> {
+  return clubResults.get(id, async () => {
+    const info = toTeamInfo(await getJson(`${SITE}/all/teams/${encodeURIComponent(id)}`))
+    if (!info) throw new Error('Team not found')
+    return fetchTeamMatches(info.id, teamCompetitions(info.league), undefined, { fixtures: false })
+  }, signal)
+}
+
+/** Clear the shared copies (tests need a cold start). */
+export const clearClubResults = () => clubResults.clear()
+
+/** The domestic leagues' tables are plain ones where "best attack in the league" is meaningful. */
+export const isDomesticLeague = (slug: string) => /^[a-z]{3}\.1$/.test(slug)
+
+/** Competitions with a table worth a tab: domestic leagues and the Champions League. */
+export const hasTable = (slug: string) => isDomesticLeague(slug) || slug === 'uefa.champions'

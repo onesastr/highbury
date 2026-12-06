@@ -1,5 +1,7 @@
 import type { FormGame, FormResult, H2HGame, Match, MatchOdds, PreviewData } from '../lib/types'
 import { fmtDayMonth, fmtMonthYear } from '../lib/format'
+import { MatchInsights } from './MatchInsights'
+import { MatchNews } from './MatchNews'
 import { OddsCard } from './OddsCard'
 import { WhereToWatch } from './WhereToWatch'
 
@@ -61,11 +63,16 @@ function Meeting({ game }: { game: H2HGame }) {
 export function MatchPreview({ preview, match, odds }: { preview: PreviewData; match: Match; odds: MatchOdds | null }) {
   const { homeForm, awayForm, meetings } = preview
   const showWatch = match.state !== 'post'
+  // Insights and news are worked out elsewhere, so a fixture with no form or head-to-head still gets them.
   if (homeForm.length + awayForm.length + meetings.length === 0 && !odds && !showWatch) {
     return (
-      <p className="rounded-xl border border-line bg-card px-4 py-8 text-center text-sm text-dim">
-        No form or head-to-head data for this fixture.
-      </p>
+      <div className="space-y-5">
+        <p className="rounded-xl border border-line bg-card px-4 py-8 text-center text-sm text-dim">
+          No form or head-to-head data for this fixture.
+        </p>
+        <MatchInsights match={match} meetings={meetings} />
+        <MatchNews match={match} />
+      </div>
     )
   }
 
@@ -76,6 +83,7 @@ export function MatchPreview({ preview, match, odds }: { preview: PreviewData; m
   return (
     <div className="space-y-5">
       <WhereToWatch broadcasts={match.broadcasts} state={match.state} />
+      <MatchInsights match={match} meetings={meetings} />
       <section className="space-y-5 rounded-2xl border border-line bg-card p-4">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-dim">Form · last 5 before this match</h2>
         <FormRow team={match.home.short} games={homeForm} />
@@ -99,6 +107,7 @@ export function MatchPreview({ preview, match, odds }: { preview: PreviewData; m
       )}
 
       {odds && <OddsCard odds={odds} match={match} />}
+      <MatchNews match={match} />
     </div>
   )
 }

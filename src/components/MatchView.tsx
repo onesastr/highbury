@@ -1,14 +1,15 @@
 import { useState } from 'react'
-import { ARSENAL_ID, fetchMatchDetail } from '../lib/espn'
+import { ARSENAL_ID, fetchMatchDetail, hasTable } from '../lib/espn'
 import { usePolled } from '../lib/usePolled'
 import { Lineups, MatchStats } from './MatchStats'
 import { CalendarButton } from './CalendarButton'
 import { MatchPreview } from './MatchPreview'
+import { MatchTable } from './MatchTable'
 import { PlayByPlay } from './PlayByPlay'
 import { Scoreboard } from './Scoreboard'
 import { ErrorNote, Skeleton, Tabs } from './ui'
 
-type Tab = 'preview' | 'plays' | 'stats' | 'lineups'
+type Tab = 'preview' | 'plays' | 'stats' | 'lineups' | 'table'
 
 export function MatchView({ league, id }: { league: string; id: string }) {
   // null = the user hasn't chosen: show the preview before kickoff, the live feed otherwise.
@@ -49,6 +50,7 @@ export function MatchView({ league, id }: { league: string; id: string }) {
                   { id: 'plays', label: 'Play-by-play' },
                   { id: 'stats', label: 'Stats' },
                   { id: 'lineups', label: 'Lineups' },
+                  ...(hasTable(league) ? [{ id: 'table' as const, label: 'Table' }] : []),
                 ]}
               />
               {data.match.state === 'in' && updatedAt && (
@@ -60,7 +62,8 @@ export function MatchView({ league, id }: { league: string; id: string }) {
             {tab === 'preview' && <MatchPreview preview={data.preview} match={data.match} odds={data.odds} />}
             {tab === 'plays' && <PlayByPlay plays={data.plays} match={data.match} live={data.match.state === 'in'} />}
             {tab === 'stats' && <MatchStats stats={data.stats} home={data.match.home.short} away={data.match.away.short} arsenalIsHome={data.match.home.id === ARSENAL_ID} />}
-            {tab === 'lineups' && <Lineups lineups={data.lineups} />}
+            {tab === 'lineups' && <Lineups lineups={data.lineups} match={data.match} />}
+            {tab === 'table' && <MatchTable match={data.match} />}
           </>
         )
       )}
