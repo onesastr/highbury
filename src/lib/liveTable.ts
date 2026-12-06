@@ -3,7 +3,7 @@
 // ESPN's table only counts finished games (checked on a live match: both clubs showed 13 played with 13
 // finished), so a live game has to be added on top by us, once. Clubs are ordered by points, goal
 // difference, then goals scored; anything still level keeps ESPN's own order.
-import type { TableRow } from './types'
+import type { Match, TableRow } from './types'
 
 export interface ScoredGame {
   homeId: string
@@ -15,6 +15,16 @@ export interface ScoredGame {
 export interface LiveRow extends TableRow {
   moved: number // places gained against the real table: +2 is up two, -1 is down one, 0 is unchanged
   playing: boolean // has a game in the list
+}
+
+/** The games in this list that are in play and have scores, one per fixture, as results to add to a table. */
+export function scoredGames(matches: Match[]): ScoredGame[] {
+  const seen = new Set<string>()
+  return matches.flatMap((m): ScoredGame[] => {
+    if (m.state !== 'in' || m.home.score === null || m.away.score === null || seen.has(m.id)) return []
+    seen.add(m.id)
+    return [{ homeId: m.home.id, awayId: m.away.id, homeScore: m.home.score, awayScore: m.away.score }]
+  })
 }
 
 const sortRows = (rows: TableRow[]) =>

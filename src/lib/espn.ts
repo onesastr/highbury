@@ -612,6 +612,20 @@ export async function fetchTeamPage(id: string, signal?: AbortSignal): Promise<T
   }
 }
 
+// ---------- games in progress, for the live table ----------
+
+/**
+ * Every game of this competition that is being played right now. ESPN's scoreboard with no date is the
+ * current matchday (a Saturday's games on a Saturday), about 40KB, so callers poll it only while something
+ * is live. A game ESPN has not given a score for is left out: counting it as 0-0 would move the table.
+ */
+export async function fetchLiveGames(slug: string, signal?: AbortSignal): Promise<Match[]> {
+  const j = await getJson(`${SITE}/${slug}/scoreboard`, signal)
+  return (j.events ?? [])
+    .map((ev: Json) => toMatch(ev, slug))
+    .filter((m: Match) => m.state === 'in' && m.home.score !== null && m.away.score !== null)
+}
+
 // ---------- a club's results, shared between the match page's tabs ----------
 
 const clubResults = sharedRequests<Match[]>(5 * 60_000)
