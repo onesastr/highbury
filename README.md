@@ -1,4 +1,4 @@
-# Highbury
+# N7 CREW
 
 Arsenal matchday app: fixtures and results across every competition, league tables,
 and a live scoreline with play-by-play.

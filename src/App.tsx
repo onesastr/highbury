@@ -28,7 +28,7 @@ export default function App() {
       <header className="flex items-center justify-between py-5">
         <a href="#/" className="flex items-center gap-2.5">
           <img src="/favicon.svg" alt="" className="size-8" />
-          <span className="hidden font-display text-lg font-extrabold tracking-tight sm:inline">Highbury</span>
+          <span className="hidden font-display text-lg font-extrabold tracking-tight sm:inline">N7 CREW</span>
         </a>
         <nav className="flex gap-1">
           <NavLink href="#/" active={route.page === 'matches' || route.page === 'match'}>Matches</NavLink>

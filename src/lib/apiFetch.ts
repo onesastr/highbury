@@ -13,6 +13,6 @@ export async function apiFetch(url: string, signal?: AbortSignal, timeoutMs = DE
   } catch (e) {
     if (signal?.aborted) throw e
     if (timeout.aborted) throw new Error('the server took too long to answer')
-    throw new Error('no connection to the Highbury server')
+    throw new Error('no connection to the N7 CREW server')
   }
 }
